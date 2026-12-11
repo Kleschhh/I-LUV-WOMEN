@@ -40,13 +40,16 @@ namespace Puzzle1
         {
             xSize = map.Length;
             ySize = map[0].tiles.Length;
-            float alpha = Mathf.Deg2Rad * camera.GetComponent<Camera>().fieldOfView;
-            float beta = Mathf.Deg2Rad * camera.rotation.x;
-            float h = 1 / (Mathf.Tan(alpha + beta) - Mathf.Tan(beta));
+            float alpha = camera.GetComponent<Camera>().fieldOfView;
+            float beta = camera.rotation.eulerAngles.x;
+            float angle1 = 90 + alpha / 2 - beta;
+            float angle2 = -90 + beta + alpha / 2;
+            float h = 1 / (Mathf.Tan(Mathf.Deg2Rad * angle1) + Mathf.Tan(Mathf.Deg2Rad * angle2));
+            float b = h * Mathf.Tan(Mathf.Deg2Rad * angle2);
             camera.localPosition = new Vector3(
                 (xSize - 1) * tileSize / 2,
-                1.5f + ySize * tileSize * h,
-                ySize * tileSize * h * Mathf.Tan(beta)
+                1 + (ySize + 1) * tileSize * h,
+                (ySize + 1) * tileSize * b - 1
                 );
             plane.localPosition = new Vector3(xSize - 1, -1, ySize - 1) * tileSize / 2;
             plane.localScale = new Vector3(xSize, 1, ySize) * tileSize;
