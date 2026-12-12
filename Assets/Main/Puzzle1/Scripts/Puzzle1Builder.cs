@@ -48,6 +48,9 @@ namespace Puzzle1
                     case "Puzzle1Grass":
                         tileMap.map[posInt.x, posInt.y] = TileType.grass;
                         break;
+                    case "Puzzle1Water":
+                        tileMap.map[posInt.x, posInt.y] = TileType.water;
+                        break;
                 }
             }
             Destroy(this);

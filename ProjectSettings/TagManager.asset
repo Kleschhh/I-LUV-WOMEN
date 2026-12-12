@@ -9,6 +9,7 @@ TagManager:
   - Puzzle1Finish
   - Puzzle1Collectable
   - Puzzle1Berry
+  - Puzzle1Water
   layers:
   - Default
   - TransparentFX

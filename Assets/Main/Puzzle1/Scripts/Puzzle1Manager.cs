@@ -6,7 +6,7 @@ namespace Puzzle1
     {
         [SerializeField] GameObject[] levels;
         [SerializeField] TMP_Text coinsText, movesText;
-        [SerializeField] GameObject restartButton, continueButton;
+        [SerializeField] GameObject restartButton, continueButton, retryMenu;
         TilePlayer player;
         GameObject currLevelObj;
         public int currLevel;
@@ -52,7 +52,9 @@ namespace Puzzle1
         }
         public void Retry()
         {
-
+            DisablePlayer();
+            restartButton.SetActive(false);
+            retryMenu.SetActive(true);
         }    
 
     }

@@ -15,13 +15,13 @@ public class ShellGame : MonoBehaviour
     {
         tileMap = transform.parent.GetComponent<TileMap>();
         player = transform.parent.GetComponentInChildren<TilePlayer>();
-        shells[0] = Instantiate(shell, plaseHolders[0].localPosition, Quaternion.identity, transform).GetComponent<Shell>();
-        shells[1] = Instantiate(emptyShell, plaseHolders[1].localPosition, Quaternion.identity, transform).GetComponent<EmptyShell>();
-        shells[2] = Instantiate(emptyShell, plaseHolders[2].localPosition, Quaternion.identity, transform).GetComponent<EmptyShell>();
         StartCoroutine(StartGame());
     }
     IEnumerator StartGame()
     {
+        shells[0] = Instantiate(shell, plaseHolders[0].localPosition, Quaternion.identity, transform).GetComponent<Shell>();
+        shells[1] = Instantiate(emptyShell, plaseHolders[1].localPosition, Quaternion.identity, transform).GetComponent<EmptyShell>();
+        shells[2] = Instantiate(emptyShell, plaseHolders[2].localPosition, Quaternion.identity, transform).GetComponent<EmptyShell>();
         Puzzle1Manager.DisablePlayer();
         shells[0].ShowShell();
         shells[1].ShowShell();
