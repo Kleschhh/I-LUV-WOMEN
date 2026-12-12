@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 namespace Puzzle1
 {
     public class TilePlayer : MonoBehaviour
@@ -96,21 +97,21 @@ namespace Puzzle1
         Coroutine move;
         private void Update()
         {
-            
-            if (move == null && Moves > 0 && !locked) 
-            {
-                
-                Vector2Int direction = default;
-                if (Input.GetKeyDown(KeyCode.W)) direction = Vector2Int.up;
-                else if (Input.GetKeyDown(KeyCode.A)) direction = Vector2Int.left;
-                else if (Input.GetKeyDown(KeyCode.S)) direction = Vector2Int.down;
-                else if (Input.GetKeyDown(KeyCode.D)) direction = Vector2Int.right;
-                Debug.Log(direction);
-                if (direction != default)
-                {
-                    move = StartCoroutine(MovePlayer(direction));
-                }
-            }
+            if (move != null || Moves <= 0 || locked)
+                return;
+
+            var keyboard = Keyboard.current;
+            if (keyboard == null)
+                return;
+
+            Vector2Int direction;
+            if (keyboard.wKey.wasPressedThisFrame) direction = Vector2Int.up;
+            else if (keyboard.aKey.wasPressedThisFrame) direction = Vector2Int.left;
+            else if (keyboard.sKey.wasPressedThisFrame) direction = Vector2Int.down;
+            else if (keyboard.dKey.wasPressedThisFrame) direction = Vector2Int.right;
+            else return;
+
+            move = StartCoroutine(MovePlayer(direction));
         }
     }
 }
