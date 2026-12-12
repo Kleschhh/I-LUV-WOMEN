@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 namespace Puzzle1
 {
+    [DefaultExecutionOrder(-100)]
     public class Puzzle1Manager : MonoBehaviour
     {
         [SerializeField] GameObject[] levels;
@@ -13,6 +14,14 @@ namespace Puzzle1
         void Awake()
         {
             @this = this;
+            // A level placed for editing has its own camera and reads the same input.
+            // Only the instance created by StartLevel should run in this scene.
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+            {
+                if (root != gameObject && root.TryGetComponent<Puzzle1Builder>(out _) &&
+                    root.TryGetComponent<TilePlayer>(out _))
+                    root.SetActive(false);
+            }
         }
         void Start()
         {
@@ -22,7 +31,11 @@ namespace Puzzle1
         }
         void StartLevel()
         {
-            if (currLevelObj) Destroy(currLevelObj);
+            if (currLevelObj)
+            {
+                currLevelObj.SetActive(false);
+                Destroy(currLevelObj);
+            }
             currLevelObj = Instantiate(levels[currLevel]);
         }
         public void DisablePlayerLocal()
