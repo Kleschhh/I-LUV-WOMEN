@@ -62,8 +62,7 @@ public class ShellGame : MonoBehaviour
         {
             while (tileMap.map[poses[i].x, poses[i].y] != TileType.none || poses[i] == player.startPos) 
                 poses[i] = new Vector2Int(Random.Range(0, tileMap.xSize), Random.Range(0, tileMap.ySize));
-            tileMap.map[poses[i].x, poses[i].y] |= TileType.collectable;
-            tileMap.tileObjects[poses[i].x, poses[i].y] = shells[i].gameObject;
+            tileMap.PlaceObject(shells[i].gameObject, poses[i], TileType.collectable);
         }
         Vector3[] v3poses =
         {
@@ -86,14 +85,12 @@ public class ShellGame : MonoBehaviour
         yield return new WaitUntil(() => trueShell == null);
         for (int i = 0; i < 3; i++)
         {
-            tileMap.map[poses[i].x, poses[i].y] -= tileMap.map[poses[i].x, poses[i].y] & TileType.collectable;
-            Destroy(tileMap.tileObjects[poses[i].x, poses[i].y]);
+            tileMap.ReplaceObject(poses[i], TileType.collectable);
         }
         if (gamesLeft < gamesCount - 1) 
         {
             EmptyShell nextStage = Instantiate(nextStageShell, new Vector3(nextStagePlace.x,0, nextStagePlace.y), Quaternion.identity, transform).GetComponent<EmptyShell>();
-            tileMap.map[nextStagePlace.x, nextStagePlace.y] |= TileType.collectable;
-            tileMap.tileObjects[nextStagePlace.x, nextStagePlace.y] = nextStage.gameObject;
+            tileMap.PlaceObject(nextStage.gameObject, nextStagePlace, TileType.collectable);
             yield return new WaitUntil(() => nextStage == null);
             Puzzle1Manager.DisablePlayer();
             StartCoroutine(GameStage(gamesLeft + 1));

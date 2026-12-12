@@ -1,5 +1,8 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Tilemaps;
+using static UnityEngine.GraphicsBuffer;
 namespace Puzzle1
 {
     [Flags]
@@ -44,6 +47,19 @@ public enum TileType
             map[n, m] -= map[n, m] & TileType.collectable;
             tileObjects[n, m].GetComponent<ICollectable>().Collect();
         }
+        public void PlaceObject(GameObject obj, Vector2Int pos, TileType type)
+        {
+            map[pos.x, pos.y] |= type;
+            tileObjects[pos.x, pos.y] = obj;
+        }
+        public void ReplaceObject(Vector2Int pos, TileType objType)
+        {
+            map[pos.x, pos.y] -= map[pos.x, pos.y] & objType;
+            Destroy(tileObjects[pos.x, pos.y]);
+        }
+
+        
+
     }
     public interface ICollectable
     {
