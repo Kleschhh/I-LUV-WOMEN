@@ -1,10 +1,12 @@
 using UnityEngine;
-
-public class Coin : MonoBehaviour, ICollectable
+namespace Puzzle1
 {
-    public void Collect(TilePlayer player)
+    public class Coin : MonoBehaviour, ICollectable
     {
-        player.coins++;
-        Destroy(gameObject);
+        public void Collect(TilePlayer player)
+        {
+            player.Coins++;
+            Destroy(gameObject);
+        }
     }
 }
