@@ -10,7 +10,16 @@ namespace Puzzle1
         [HideInInspector] public int targetCoins, startMoves;
         [HideInInspector] public Vector2Int startPos;
         [SerializeField] Transform player;
-        [SerializeField] float speed;
+        [SerializeField, Min(.01f)] float speed;
+        [SerializeField] float floorHeight = -.5f;
+        [SerializeField] float finishPlatformOffset;
+        [SerializeField, Min(1f)] float turnSpeed = 1800f;
+        static readonly int Run = Animator.StringToHash("Base Layer.Running");
+        static readonly int Idle = Animator.StringToHash("Base Layer.Idle_4");
+        static readonly int Stomp = Animator.StringToHash("Base Layer.Angry_Stomp");
+        Animator animator;
+        Quaternion facing;
+        bool moving;
         TileMap tileMap;
         Vector2Int playerPos;
         static int coins;
@@ -41,15 +50,35 @@ namespace Puzzle1
             Coins = 0;
             Moves = startMoves;
             playerPos = startPos;
-            player.localPosition = XYToXZVector(startPos);
+            player.localPosition = TilePosition(startPos);
+            animator = player.GetComponentInChildren<Animator>();
+            facing = player.localRotation = Quaternion.Euler(0f, 180f, 0f);
         }
+        // Only a blocked first step is a failed move. Reaching a wall after
+        // crossing one or more cells is a normal end to the slide.
+        bool CanEnter(Vector2Int cell)
+        {
+            return tileMap.InBounds(cell) && tileMap.map[cell.x, cell.y] != TileType.wall;
+        }
+
         public IEnumerator MovePlayer(Vector2Int direction)
         {
-            bool stop = false;
-            Vector2Int start = playerPos;
-            while (!stop)
+            if (moving || direction == Vector2Int.zero)
+                yield break;
+
+            facing = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.y));
+            if (!CanEnter(playerPos + direction))
+            {
+                if (animator) animator.CrossFadeInFixedTime(Stomp, .06f, 0, .28f);
+                yield break;
+            }
+
+            moving = true;
+            if (animator) animator.CrossFadeInFixedTime(Run, .08f, 0, 0f);
+            do
             {
                 playerPos += direction;
+<<<<<<< HEAD
                 if (!tileMap.InBounds(playerPos))
                 {
                     playerPos -= direction;
@@ -66,34 +95,62 @@ namespace Puzzle1
                     stop = true;
                 }
                 Vector3 target = XYToXZVector(playerPos);
+=======
+                Vector3 target = TilePosition(playerPos);
+>>>>>>> 4a53924 (Обновление TilePlayer)
                 while (player.localPosition != target)
                 {
                     player.localPosition = Vector3.MoveTowards(player.localPosition, target, speed * Time.deltaTime);
-                    yield return new WaitForEndOfFrame();
+                    yield return null;
                 }
+<<<<<<< HEAD
                 if ((tileMap.map[playerPos.x, playerPos.y] & TileType.water)!=0)
+=======
+
+                TileType tile = tileMap.map[playerPos.x, playerPos.y];
+                if (tile == TileType.collectable)
+                    tileMap.CollectCoin(playerPos.x, playerPos.y);
+                if (tile == TileType.water)
+>>>>>>> 4a53924 (Обновление TilePlayer)
                 {
                     Moves = 0;
-                    // "анимация тонуния"
+                    break;
                 }
+<<<<<<< HEAD
                 if ((tileMap.map[playerPos.x,playerPos.y] & TileType.collectable) != 0)
                     tileMap.CollectCoin(playerPos.x, playerPos.y);
             }
             if (playerPos != start) Moves--;
             else { }// "анимация невозмоности движения"
             if (Coins >= targetCoins && ((tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)) 
+=======
+                if (tile == TileType.grass)
+                    break;
+            } while (CanEnter(playerPos + direction));
+
+            moving = false;
+            if (animator) animator.CrossFadeInFixedTime(Idle, .16f, 0, 0f);
+            Moves--;
+            if (Coins >= targetCoins && tileMap.map[playerPos.x, playerPos.y] == TileType.finish)
+>>>>>>> 4a53924 (Обновление TilePlayer)
                 Puzzle1Manager.@this.Finish();
             else if (Moves == 0) Puzzle1Manager.@this.Retry();
-            move = null;
         }
-        Vector3 XYToXZVector(Vector2 v, float y = 0)
+
+        Vector3 TilePosition(Vector2Int cell)
         {
-            return new Vector3(v.x, y, v.y);
+            float height = floorHeight + (tileMap.map[cell.x, cell.y] == TileType.finish ? finishPlatformOffset : 0f);
+            return new Vector3(cell.x * tileMap.tileSize, height, cell.y * tileMap.tileSize);
         }
-        Coroutine move;
+
+        private void LateUpdate()
+        {
+            player.localRotation = Quaternion.RotateTowards(player.localRotation, facing, turnSpeed * Time.deltaTime);
+        }
+
         private void Update()
         {
-            if (move != null || Moves <= 0 || locked)
+            if (moving || Moves <= 0 || locked)
                 return;
 
             var keyboard = Keyboard.current;
@@ -107,7 +164,7 @@ namespace Puzzle1
             else if (keyboard.dKey.wasPressedThisFrame) direction = Vector2Int.right;
             else return;
 
-            move = StartCoroutine(MovePlayer(direction));
+            StartCoroutine(MovePlayer(direction));
         }
     }
 }

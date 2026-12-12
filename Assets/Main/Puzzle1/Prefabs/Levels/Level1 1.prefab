@@ -295,7 +295,10 @@ MonoBehaviour:
   startMoves: 5
   startPos: {x: 1, y: 1}
   player: {fileID: 5465196503609714664}
-  speed: 10
+  speed: 4.5
+  floorHeight: -0.5
+  finishPlatformOffset: 0.2
+  turnSpeed: 1800
 --- !u!1001 &225664927036302906
 PrefabInstance:
   m_ObjectHideFlags: 0
