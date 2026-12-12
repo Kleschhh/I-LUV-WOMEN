@@ -8,6 +8,9 @@ namespace Hackathon.Menu
         const string LevelKey = "MainMenu.MusicLevel";
         const string MutedKey = "MainMenu.MusicMuted";
 
+        public static float SavedVolume => PlayerPrefs.GetInt(MutedKey, 0) != 0
+            ? 0f : Mathf.Clamp01(PlayerPrefs.GetFloat(LevelKey, .52f));
+
         [SerializeField] Slider slider;
         [SerializeField] Button speaker;
 

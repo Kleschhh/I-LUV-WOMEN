@@ -1,13 +1,13 @@
 using UnityEngine;
-
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Hackathon.Menu
 {
     public sealed class MainMenu : MonoBehaviour
     {
-        [SerializeField] Button play, credits, quit, back;
+        [SerializeField] Button play, credits, quit, back, firstLevel;
         [SerializeField] CanvasGroup actions;
         [SerializeField] GameObject overlay, levels, authors;
         [Header("Menu audio")]
@@ -35,6 +35,16 @@ namespace Hackathon.Menu
             credits.onClick.AddListener(() => Open(authors, credits));
             quit.onClick.AddListener(Quit);
             back.onClick.AddListener(Close);
+            firstLevel.onClick.AddListener(StartStory);
+        }
+
+        void StartStory()
+        {
+            if (SceneManager.LoadSceneAsync("IntroCutscene") != null)
+            {
+                firstLevel.interactable = false;
+                Click(selectSound);
+            }
         }
 
         void Start()

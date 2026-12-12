@@ -26,7 +26,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
-<<<<<<< Updated upstream
 --- !u!1107 &-3437345510532497288
 AnimatorStateMachine:
   serializedVersion: 7
@@ -49,8 +48,6 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 8704772740511711927}
-=======
->>>>>>> Stashed changes
 --- !u!91 &9100000
 AnimatorController:
   m_ObjectHideFlags: 0
@@ -62,19 +59,13 @@ AnimatorController:
   m_AnimatorParameters: []
   m_AnimatorLayers:
   - serializedVersion: 5
-<<<<<<< Updated upstream
     m_Name: Stance
     m_StateMachine: {fileID: -3437345510532497288}
-=======
-    m_Name: Base Layer
-    m_StateMachine: {fileID: 988095437847872862}
->>>>>>> Stashed changes
     m_Mask: {fileID: 0}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0
     m_SyncedLayerIndex: -1
-<<<<<<< Updated upstream
     m_DefaultWeight: 1
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
@@ -88,9 +79,6 @@ AnimatorController:
     m_BlendingMode: 0
     m_SyncedLayerIndex: -1
     m_DefaultWeight: 1
-=======
-    m_DefaultWeight: 0
->>>>>>> Stashed changes
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
@@ -102,11 +90,7 @@ AnimatorStateMachine:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
   m_Name: Upper Body
-=======
-  m_Name: Base Layer
->>>>>>> Stashed changes
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 1832830305891683194}
@@ -150,7 +134,6 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
-<<<<<<< Updated upstream
 --- !u!1102 &8704772740511711927
 AnimatorState:
   serializedVersion: 6
@@ -177,5 +160,3 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
-=======
->>>>>>> Stashed changes
