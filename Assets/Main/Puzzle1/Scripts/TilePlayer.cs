@@ -58,7 +58,7 @@ namespace Puzzle1
         // crossing one or more cells is a normal end to the slide.
         bool CanEnter(Vector2Int cell)
         {
-            return tileMap.InBounds(cell) && tileMap.map[cell.x, cell.y] != TileType.wall;
+            return tileMap.InBounds(cell) && (tileMap.map[cell.x, cell.y] & TileType.wall) == 0;
         }
 
         public IEnumerator MovePlayer(Vector2Int direction)
@@ -78,68 +78,36 @@ namespace Puzzle1
             do
             {
                 playerPos += direction;
-<<<<<<< HEAD
-                if (!tileMap.InBounds(playerPos))
-                {
-                    playerPos -= direction;
-                    break;
-                }
-                TileType tile = tileMap.map[playerPos.x, playerPos.y];
-                if ((tile& TileType.wall)!=0)
-                {
-                    playerPos -= direction;
-                    stop = true;
-                }
-                else if ((tile & (TileType.grass| TileType.water)) != 0)
-                {
-                    stop = true;
-                }
-                Vector3 target = XYToXZVector(playerPos);
-=======
                 Vector3 target = TilePosition(playerPos);
->>>>>>> 4a53924 (Обновление TilePlayer)
                 while (player.localPosition != target)
                 {
                     player.localPosition = Vector3.MoveTowards(player.localPosition, target, speed * Time.deltaTime);
                     yield return null;
                 }
-<<<<<<< HEAD
-                if ((tileMap.map[playerPos.x, playerPos.y] & TileType.water)!=0)
-=======
 
                 TileType tile = tileMap.map[playerPos.x, playerPos.y];
-                if (tile == TileType.collectable)
+                if ((tile & TileType.collectable) != 0)
                     tileMap.CollectCoin(playerPos.x, playerPos.y);
-                if (tile == TileType.water)
->>>>>>> 4a53924 (Обновление TilePlayer)
+                if ((tile & TileType.water) != 0)
                 {
                     Moves = 0;
                     break;
                 }
-<<<<<<< HEAD
-                if ((tileMap.map[playerPos.x,playerPos.y] & TileType.collectable) != 0)
-                    tileMap.CollectCoin(playerPos.x, playerPos.y);
-            }
-            if (playerPos != start) Moves--;
-            else { }// "анимация невозмоности движения"
-            if (Coins >= targetCoins && ((tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)) 
-=======
-                if (tile == TileType.grass)
+                if ((tile & TileType.grass) != 0)
                     break;
             } while (CanEnter(playerPos + direction));
 
             moving = false;
             if (animator) animator.CrossFadeInFixedTime(Idle, .16f, 0, 0f);
             Moves--;
-            if (Coins >= targetCoins && tileMap.map[playerPos.x, playerPos.y] == TileType.finish)
->>>>>>> 4a53924 (Обновление TilePlayer)
+            if (Coins >= targetCoins && (tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)
                 Puzzle1Manager.@this.Finish();
             else if (Moves == 0) Puzzle1Manager.@this.Retry();
         }
 
         Vector3 TilePosition(Vector2Int cell)
         {
-            float height = floorHeight + (tileMap.map[cell.x, cell.y] == TileType.finish ? finishPlatformOffset : 0f);
+            float height = floorHeight + ((tileMap.map[cell.x, cell.y] & TileType.finish) != 0 ? finishPlatformOffset : 0f);
             return new Vector3(cell.x * tileMap.tileSize, height, cell.y * tileMap.tileSize);
         }
 
