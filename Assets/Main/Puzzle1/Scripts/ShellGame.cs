@@ -60,7 +60,13 @@ public class ShellGame : MonoBehaviour
         Vector2Int[] poses = new Vector2Int[3];
         for (int i=0;i<3;i++)
         {
-            while (tileMap.map[poses[i].x, poses[i].y] != TileType.none || poses[i] == player.startPos) 
+            while (
+                tileMap.map[poses[i].x, poses[i].y] != TileType.none 
+                || (poses[i].x <= player.startPos.x+1 && 
+                poses[i].x >= player.startPos.x-1 && 
+                poses[i].y <= player.startPos.y+1 && 
+                poses[i].y >= player.startPos.y-1)
+                ) 
                 poses[i] = new Vector2Int(Random.Range(0, tileMap.xSize), Random.Range(0, tileMap.ySize));
             tileMap.PlaceObject(shells[i].gameObject, poses[i], TileType.collectable);
         }

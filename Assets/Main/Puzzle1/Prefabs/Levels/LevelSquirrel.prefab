@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 6340470199958010869}
   - component: {fileID: 2617544747872553}
   m_Layer: 0
-  m_Name: Level2
+  m_Name: LevelSquirrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
