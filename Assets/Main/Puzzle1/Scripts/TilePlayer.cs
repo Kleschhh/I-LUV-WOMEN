@@ -74,6 +74,7 @@ namespace Puzzle1
                     tileMap.CollectCoin(playerPos.x, playerPos.y, this);
             }
             if (playerPos != start) Moves--;
+            else { }// "анимация невозмоности движения"
             if (Coins >= targetCoins && tileMap.map[playerPos.x,playerPos.y] == TileType.finish)
                 Puzzle1Manager.@this.Finish();
             move = null;

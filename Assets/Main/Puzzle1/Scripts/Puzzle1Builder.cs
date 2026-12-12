@@ -30,6 +30,7 @@ namespace Puzzle1
             for (int i = 0; i < tileMapTransform.childCount; i++) 
             {
                 Transform child = tileMapTransform.GetChild(i);
+                if (child.tag=="Untagged") continue;
                 Vector3 pos = child.transform.localPosition / tileSize;
                 Vector2Int posInt = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.z));
                 tileMap.tileObjects[posInt.x, posInt.y] = child.gameObject;
