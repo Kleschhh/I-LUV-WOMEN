@@ -33,20 +33,23 @@ namespace Puzzle1
                 if (child.tag=="Untagged") continue;
                 Vector3 pos = child.transform.localPosition / tileSize;
                 Vector2Int posInt = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.z));
-                tileMap.tileObjects[posInt.x, posInt.y] = child.gameObject;
                 switch (child.tag)
                 {
                     case "Puzzle1Wall":
-                        tileMap.map[posInt.x, posInt.y] = TileType.wall;
+                        tileMap.map[posInt.x, posInt.y] |= TileType.wall;
                         break;
                     case "Puzzle1Collectable":
-                        tileMap.map[posInt.x, posInt.y] = TileType.collectable;
+                        tileMap.map[posInt.x, posInt.y] |= TileType.collectable;
+                        tileMap.tileObjects[posInt.x, posInt.y] = child.gameObject;
                         break;
                     case "Puzzle1Finish":
-                        tileMap.map[posInt.x, posInt.y] = TileType.finish;
+                        tileMap.map[posInt.x, posInt.y] |= TileType.finish;
                         break;
                     case "Puzzle1Grass":
-                        tileMap.map[posInt.x, posInt.y] = TileType.grass;
+                        tileMap.map[posInt.x, posInt.y] |= TileType.grass;
+                        break;
+                    case "Puzzle1Water":
+                        tileMap.map[posInt.x, posInt.y] |= TileType.water;
                         break;
                 }
             }

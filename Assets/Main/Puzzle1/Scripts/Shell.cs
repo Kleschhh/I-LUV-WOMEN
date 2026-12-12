@@ -5,10 +5,10 @@ namespace Puzzle1
     {
         [SerializeField] int coins, moves;
         [SerializeField] private Animator animator;
-        public override void Collect(TilePlayer player)
+        public override void Collect()
         {
-            player.Coins += coins;
-            player.Moves += moves;
+            TilePlayer.Coins += coins;
+            TilePlayer.Moves += moves;
             Destroy(gameObject);
         }
         public override void ShowShell()
