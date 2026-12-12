@@ -55,19 +55,15 @@ namespace Puzzle1
                     playerPos -= direction;
                     break;
                 }
-
-                switch (tileMap.map[playerPos.x,playerPos.y])
+                TileType tile = tileMap.map[playerPos.x, playerPos.y];
+                if ((tile& TileType.wall)!=0)
                 {
-                    case TileType.wall:
-                        playerPos -= direction;
-                        stop = true;
-                        break;
-                    case TileType.grass:
-                        stop = true;
-                        break;
-                    case TileType.water:
-                        stop = true;
-                        break;
+                    playerPos -= direction;
+                    stop = true;
+                }
+                else if ((tile & (TileType.grass| TileType.water)) != 0)
+                {
+                    stop = true;
                 }
                 Vector3 target = XYToXZVector(playerPos);
                 while (player.localPosition != target)
@@ -75,17 +71,17 @@ namespace Puzzle1
                     player.localPosition = Vector3.MoveTowards(player.localPosition, target, speed * Time.deltaTime);
                     yield return new WaitForEndOfFrame();
                 }
-                if (tileMap.map[playerPos.x, playerPos.y] == TileType.water)
+                if ((tileMap.map[playerPos.x, playerPos.y] & TileType.water)!=0)
                 {
                     Moves = 0;
                     // "анимация тонуния"
                 }
-                if (tileMap.map[playerPos.x,playerPos.y] == TileType.collectable)
+                if ((tileMap.map[playerPos.x,playerPos.y] & TileType.collectable) != 0)
                     tileMap.CollectCoin(playerPos.x, playerPos.y);
             }
             if (playerPos != start) Moves--;
             else { }// "анимация невозмоности движения"
-            if (Coins >= targetCoins && tileMap.map[playerPos.x,playerPos.y] == TileType.finish)
+            if (Coins >= targetCoins && ((tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)) 
                 Puzzle1Manager.@this.Finish();
             else if (Moves == 0) Puzzle1Manager.@this.Retry();
             move = null;

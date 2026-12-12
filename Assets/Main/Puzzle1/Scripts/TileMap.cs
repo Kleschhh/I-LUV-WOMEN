@@ -2,16 +2,15 @@ using System;
 using UnityEngine;
 namespace Puzzle1
 {
+    [Flags]
 public enum TileType
 {
-    start = -1,
     none = 0,
     wall = 1,
     grass = 2,
-    finish = 3,
-    collectable = 4,
-    water=5
-
+    water = 4,
+    finish = 8,
+    collectable = 16
 }
     public class TileMap : MonoBehaviour
     {
@@ -42,7 +41,7 @@ public enum TileType
         }
         public void CollectCoin(int n, int m)
         {
-            map[n,m] = TileType.none;
+            map[n, m] -= map[n, m] & TileType.collectable;
             tileObjects[n, m].GetComponent<ICollectable>().Collect();
         }
     }

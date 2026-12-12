@@ -7,7 +7,6 @@ namespace Puzzle1
         [SerializeField] GameObject[] levels;
         [SerializeField] TMP_Text coinsText, movesText;
         [SerializeField] GameObject restartButton, continueButton, retryMenu;
-        TilePlayer player;
         GameObject currLevelObj;
         public int currLevel;
         public static Puzzle1Manager @this;
@@ -25,7 +24,6 @@ namespace Puzzle1
         {
             if (currLevelObj) Destroy(currLevelObj);
             currLevelObj = Instantiate(levels[currLevel]);
-            player = currLevelObj.GetComponent<TilePlayer>();
         }
         public void DisablePlayerLocal()
         {
