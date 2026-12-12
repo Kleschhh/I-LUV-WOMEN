@@ -19,9 +19,19 @@ namespace Puzzle1
         Quaternion facing;
         bool moving;
         TileMap tileMap;
-        Vector2Int playerPos;
-        public static int Coins { get; set; }
+        [HideInInspector] public Vector2Int playerPos;
         public static event System.Action<int> MovesChanged;
+        public static event System.Action<int> CoinsChanged;
+        static int coins;
+        public static int Coins
+        {
+            get => coins;
+            set
+            {
+                coins = value;
+                CoinsChanged?.Invoke(coins);
+            }
+        }
         static int moves;
         public static int Moves
         {
@@ -63,6 +73,7 @@ namespace Puzzle1
                 yield break;
             }
 
+            TurnManager.@this?.PlayerTurnStartedMoving();
             moving = true;
             if (animator) animator.CrossFadeInFixedTime(Run, .08f, 0, 0f);
             do
@@ -88,14 +99,28 @@ namespace Puzzle1
             } while (CanEnter(playerPos + direction));
 
             moving = false;
-            if (animator) animator.CrossFadeInFixedTime(Idle, .16f, 0, 0f);
+
+            if (animator)
+                animator.CrossFadeInFixedTime(Idle, .16f, 0, 0f);
+
             Moves--;
-            if (Coins >= targetCoins && (tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)
+
+            if (Coins >= targetCoins &&
+                (tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)
+            {
                 Puzzle1Manager.@this.Finish();
-            else if (Moves == 0) Puzzle1Manager.@this.Retry();
+            }
+            else if (Moves == 0)
+            {
+                Puzzle1Manager.@this.Retry();
+            }
+            else
+            {
+                TurnManager.@this?.PlayerTurnFinished();
+            }
         }
 
-        Vector3 TilePosition(Vector2Int cell)
+        public Vector3 TilePosition(Vector2Int cell)
         {
             float height = floorHeight + ((tileMap.map[cell.x, cell.y] & TileType.finish) != 0 ? finishPlatformOffset : 0f);
             return new Vector3(cell.x * tileMap.tileSize, height, cell.y * tileMap.tileSize);

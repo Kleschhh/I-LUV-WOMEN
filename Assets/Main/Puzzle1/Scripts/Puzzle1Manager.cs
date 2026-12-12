@@ -1,17 +1,44 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 namespace Puzzle1
 {
+    [DefaultExecutionOrder(-100)]
     public class Puzzle1Manager : MonoBehaviour
     {
         [SerializeField] GameObject[] levels;
-        [SerializeField] GameObject movesPanel, restartButton, continueButton, retryAfterLossButton;
+        [SerializeField] GameObject movesPanel, restartButton, continueButton;
+        [FormerlySerializedAs("retryMenu")]
+        [SerializeField] GameObject retryAfterLossButton;
+        // Puzzle1Test still uses text labels instead of the sprite counter.
+        [SerializeField] TMP_Text coinsText, movesText;
         GameObject currLevelObj;
         public int currLevel;
         public static Puzzle1Manager @this;
         void Awake()
         {
             @this = this;
+            // A level placed for editing has its own camera and reads the same input.
+            // Only the instance created by StartLevel should run in this scene.
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+            {
+                if (root != gameObject && root.TryGetComponent<Puzzle1Builder>(out _) &&
+                    root.TryGetComponent<TilePlayer>(out _))
+                    root.SetActive(false);
+            }
         }
+        void OnEnable()
+        {
+            if (coinsText) TilePlayer.CoinsChanged += ShowCoins;
+            if (movesText) TilePlayer.MovesChanged += ShowMoves;
+        }
+        void OnDisable()
+        {
+            TilePlayer.CoinsChanged -= ShowCoins;
+            TilePlayer.MovesChanged -= ShowMoves;
+        }
+        void ShowCoins(int coins) => coinsText.text = $"Монеты: {coins}";
+        void ShowMoves(int moves) => movesText.text = $"Ходов осталось: {moves}";
         void Start()
         {
             StartLevel();
@@ -19,10 +46,14 @@ namespace Puzzle1
         public void StartLevel()
         {
             retryAfterLossButton.SetActive(false);
-            movesPanel.SetActive(true);
+            if (movesPanel) movesPanel.SetActive(true);
             continueButton.SetActive(false);
             restartButton.SetActive(true);
-            if (currLevelObj) Destroy(currLevelObj);
+            if (currLevelObj)
+            {
+                currLevelObj.SetActive(false);
+                Destroy(currLevelObj);
+            }
             currLevelObj = Instantiate(levels[currLevel]);
         }
         public void DisablePlayerLocal()
@@ -52,7 +83,7 @@ namespace Puzzle1
         {
             DisablePlayer();
             restartButton.SetActive(false);
-            movesPanel.SetActive(false);
+            if (movesPanel) movesPanel.SetActive(false);
             retryAfterLossButton.SetActive(true);
         }
     }
