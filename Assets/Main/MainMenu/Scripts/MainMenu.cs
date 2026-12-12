@@ -11,6 +11,7 @@ namespace Hackathon.Menu
         [SerializeField] CanvasGroup actions;
         [SerializeField] GameObject overlay, levels, authors;
         [Header("Menu audio")]
+        [SerializeField] MusicVolumeControl musicControl;
         [SerializeField] AudioClip theme, confirmSound, selectSound, backSound;
         [SerializeField, Range(0, 1)] float musicVolume = .52f;
         [SerializeField, Range(0, 1)] float buttonVolume = .55f;
@@ -26,7 +27,7 @@ namespace Hackathon.Menu
             music = gameObject.AddComponent<AudioSource>();
             music.clip = theme;
             music.loop = true;
-            music.volume = musicVolume;
+            musicControl.Initialize(music, musicVolume);
             buttons = gameObject.AddComponent<AudioSource>();
             buttons.volume = buttonVolume;
 
@@ -57,6 +58,7 @@ namespace Hackathon.Menu
             Click(source == play ? confirmSound : selectSound);
             opener = source;
             actions.interactable = actions.blocksRaycasts = false;
+            musicControl.gameObject.SetActive(false);
             levels.SetActive(panel == levels);
             authors.SetActive(panel == authors);
             overlay.SetActive(true);
@@ -68,6 +70,7 @@ namespace Hackathon.Menu
             Click(backSound);
             overlay.SetActive(false);
             actions.interactable = actions.blocksRaycasts = true;
+            musicControl.gameObject.SetActive(true);
             opener.Select();
         }
 

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Музыка главного меню</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071821;color:#ffe4ad;font:16px Georgia,serif;min-height:100vh;display:grid;place-content:center}
+main{width:min(100vw,calc((100vh - 112px)*16/9));min-width:min(100vw,600px)}
+nav,footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px}
+button{cursor:pointer;background:transparent;color:inherit;font:inherit;border:1px solid #e8bc7255;padding:8px 14px;border-radius:4px}
+button:hover,button[aria-pressed=true]{color:#fff3c8;border-color:#ffc361;background:#eab64c22}
+button:focus-visible,input:focus-visible{outline:2px solid ivory;outline-offset:3px}
+section{position:relative;container-type:inline-size;aspect-ratio:16/9;background:url(Scene.png) center/cover}
+#panel{position:absolute;width:24%;height:7.6%;right:2.4%;bottom:4%;display:flex;align-items:center;gap:1cqw;padding:0 1cqw;filter:drop-shadow(0 2px 4px #00131c);--gold:#ffde91}
+#panel.top{bottom:auto;top:4%}
+.frame,.fern,.flower,.cross,.pattern{display:none}
+.frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.C .frame,.B .pattern,.D .fern,.D .flower,.silent .cross{display:block}
+.silent .waves{display:none}
+.B{background:repeating-linear-gradient(45deg,#810e21 0 2px,#7b0b17 2px 4px);clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);border-block:2px solid #b93e48}
+#panel.B{padding:0 3cqw;--gold:#fff1cf}
+.pattern{position:absolute;left:1.75cqw;font-size:1.1cqw;color:#ffedc8}
+.pattern.last{left:auto;right:1.75cqw}
+#panel.C{padding:0 2.4cqw 0 3cqw;--gold:#ffbc37}
+#panel.D{padding-left:4cqw;background:radial-gradient(ellipse,#061614cd 15%,transparent 73%)}
+.fern{position:absolute;left:.4cqw;width:3.7cqw;fill:#ffbc40}
+#sound{display:grid;place-items:center;flex:none;width:3.1cqw;height:3.1cqw;padding:0;border:0;color:var(--gold)}
+#sound svg{width:93%;filter:drop-shadow(0 0 4px #ff960088)}
+#sound:hover{color:white;background:transparent}
+label{position:relative;flex:1;height:100%;display:flex;align-items:center}
+input{position:absolute;z-index:1;cursor:pointer;width:100%;height:100%;margin:0;appearance:none;background:transparent;direction:rtl}
+input::-webkit-slider-thumb{appearance:none;width:1.6cqw;height:3cqw;background:transparent}
+input::-moz-range-thumb{width:1.6cqw;height:3cqw;background:transparent;border:0}
+input:focus-visible{outline-offset:-4px}
+.track{position:relative;margin:0 .8cqw;width:100%;height:.65cqw;border-radius:1cqw;background:#051823;box-shadow:0 0 0 1px var(--gold)}
+.track:before{content:"";position:absolute;right:0;width:var(--level);height:100%;border-radius:1cqw;background:var(--gold);box-shadow:0 0 .65cqw #ffa72699}
+.C .track{height:1cqw;box-shadow:inset 0 2px 4px #0009}
+.D .track{height:.42cqw}
+.thumb{position:absolute;right:var(--level);top:50%;width:1.65cqw;aspect-ratio:1;transform:translate(50%,-50%);background:var(--gold);filter:drop-shadow(0 0 .5cqw #ffa926)}
+.A .thumb{transform:translate(50%,-50%) rotate(45deg);border:2px solid #fff3cc;box-shadow:inset 0 0 0 2px #b4813b}
+.B .thumb{width:2.8cqw;background:radial-gradient(#9d111c 23%,#fff0cc 27%);clip-path:polygon(50% 0,61% 25%,86% 14%,75% 39%,100% 50%,75% 61%,86% 86%,61% 75%,50% 100%,39% 75%,14% 86%,25% 61%,0 50%,25% 39%,14% 14%,39% 25%)}
+.C .thumb{width:2cqw;border-radius:50%;border:2px solid #ffdc7f;background:radial-gradient(at 35% 22%,ivory,#ffb128 25%,#973a00 70%)}
+.D .thumb{width:3.4cqw;background:none}
+.flower{width:100%;filter:drop-shadow(0 0 .25cqw orange)}
+label:hover .thumb{filter:drop-shadow(0 0 .65cqw gold) brightness(1.2)}
+.silent .thumb{filter:saturate(.4)}
+footer{font:14px system-ui;color:#c1cece;gap:16px}
+output{color:#ffdc95;font-variant-numeric:tabular-nums}
+</style>
+<main>
+<nav aria-label="Стиль регулятора">
+  <button data-id="A">A · Золотая нить</button>
+  <button data-id="B">B · Вышивка</button>
+  <button data-id="C">C · Рамка</button>
+  <button data-id="D">D · Цветок папоротника</button>
+</nav>
+<section aria-label="Главное меню">
+  <div id="panel">
+    <svg class="frame" viewBox="0 0 340 60"><path fill="#102f3deb" stroke="#ffc461" stroke-width="1.5" d="M22 1H318L339 30 318 59H22L1 30Z"/>
+      <path id="diamonds" d="M22 19l4 4-4 4-4-4zM15 26l4 4-4 4-4-4zM29 26l4 4-4 4-4-4zM22 33l4 4-4 4-4-4z" fill="none" stroke="#ffbf52"/><use href="#diamonds" x="296"/>
+    </svg>
+    <span class="pattern">❖</span><span class="pattern last">❖</span>
+    <svg class="fern" viewBox="0 0 68 56">
+      <path d="M68 28Q40 29 21 21T2 35Q2 22 17 25Q36 29 32 41T24 39Q14 42 21 47T34 43Q38 32 29 27L68 30Z"/>
+      <path id="leaf" d="M49 28Q49 12 33 8Q46 18 42 26Z"/><use href="#leaf" x="-10" y="-3"/><use href="#leaf" x="-20" y="-6"/><use href="#leaf" x="-30" y="-9"/>
+    </svg>
+    <label>
+      <input type="range" min="0" max="100" value="52" aria-label="Громкость музыки">
+      <span class="track"><span class="thumb">
+        <svg class="flower" viewBox="-25 -25 50 50">
+          <path id="petal" fill="#ffb02c" stroke="#fff1bc" stroke-width="1.6" d="M0 0Q-11-11 0-23Q11-11 0 0Z"/>
+          <g id="pair"><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/></g>
+          <use href="#pair" transform="rotate(90)"/><use href="#pair" transform="rotate(180)"/><use href="#petal" transform="rotate(315)"/>
+          <circle r="5" fill="#fffddd"/>
+        </svg>
+      </span></span>
+    </label>
+    <button id="sound">
+      <svg viewBox="0 0 44 40" fill="currentColor">
+        <path d="M41 12H34L21 2V38L34 28H41Z"/>
+        <g stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round">
+          <path class="waves" d="M15 10Q6 20 15 30M9 5Q-4 20 9 35"/>
+          <path class="cross" d="M3 14L15 26M15 14L3 26"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+</section>
+<footer>
+  <button id="position"></button>
+  <button id="listen">▶ Послушать тему</button>
+  <output></output>
+  <span>Громче влево · Динамик выключает и возвращает музыку</span>
+</footer>
+<audio loop preload="metadata" src="../../../Assets/Main/General/MenuAudio/KupalskajaNoc.wav"></audio>
+</main>
+<script>
+const panel = document.querySelector('#panel'), range = document.querySelector('input')
+const music = document.querySelector('audio'), sound = document.querySelector('#sound')
+const listen = document.querySelector('#listen'), position = document.querySelector('#position')
+const styles = document.querySelectorAll('nav button')
+let last = Number(range.value)
+function refresh(){
+  const level = Number(range.value)
+  if(level) last = level
+  music.volume = level/100
+  panel.style.setProperty('--level',level+'%')
+  panel.classList.toggle('silent',!level)
+  sound.title = level ? 'Выключить музыку' : 'Вернуть музыку'
+  sound.setAttribute('aria-label',sound.title)
+  position.textContent = panel.classList.contains('top') ? 'Перенести вниз ↓' : 'Перенести вверх ↑'
+  document.querySelector('output').textContent = 'Музыка · '+level+'%'
+}
+for(const button of styles) button.onclick=()=>{
+  for(const other of styles) other.setAttribute('aria-pressed',String(other===button))
+  panel.className = button.dataset.id
+  panel.classList.toggle('top','AB'.includes(button.dataset.id))
+  refresh()
+}
+position.onclick=()=>{panel.classList.toggle('top');refresh()}
+range.oninput=refresh
+sound.onclick=()=>{range.value=Number(range.value) ? 0 : last;refresh()}
+listen.onclick=async()=>{
+  if(!music.paused){music.pause();return}
+  if(!Number(range.value)) sound.click()
+  try {await music.play()} catch {listen.textContent='Не удалось открыть музыку'}
+}
+music.onplay=()=>listen.textContent='Ⅱ Пауза'
+music.onpause=()=>listen.textContent='▶ Послушать тему'
+styles[3].click()
+</script>
+</html>
