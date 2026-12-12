@@ -23496,21 +23496,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4551629291053185880, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 4551629291053185880, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.91
+      objectReference: {fileID: 0}
     - target: {fileID: 7408779018121589588, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
       propertyPath: m_Name
       value: Main Woman
       objectReference: {fileID: 0}
     - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.28394347
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.28394347
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.28394347
+      objectReference: {fileID: 0}
+    - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 57.6
+      value: 66.215
       objectReference: {fileID: 0}
     - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.83599997
+      value: 0.683
       objectReference: {fileID: 0}
     - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -68.04
+      value: -62.998
       objectReference: {fileID: 0}
     - target: {fileID: 7897789754038643182, guid: 632c6b61168ee024b88105ba152cf488, type: 3}
       propertyPath: m_LocalRotation.w
