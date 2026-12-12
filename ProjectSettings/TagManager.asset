@@ -5,10 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - Puzzle1Wall
-  - Puzzle1Coin
   - Puzzle1Grass
-  - Puzzle1Berry
   - Puzzle1Finish
+  - Puzzle1Collectable
+  - Puzzle1Berry
   layers:
   - Default
   - TransparentFX

@@ -9,6 +9,7 @@ namespace Puzzle1
         {
             player.Coins += coins;
             player.Moves += moves;
+            Destroy(gameObject);
         }
         public override void ShowShell()
         {

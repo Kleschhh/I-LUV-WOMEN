@@ -48,7 +48,6 @@ namespace Puzzle1
                         tileMap.map[posInt.x, posInt.y] = TileType.grass;
                         break;
                 }
-                Debug.Log($"TileMap ({posInt.x},{posInt.y}): {tileMap.map[posInt.x, posInt.y]}");
             }
             Destroy(this);
         }
