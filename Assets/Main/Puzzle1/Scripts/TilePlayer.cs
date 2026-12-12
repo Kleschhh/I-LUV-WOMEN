@@ -86,13 +86,16 @@ namespace Puzzle1
         Coroutine move;
         private void Update()
         {
+            
             if (move == null && Moves > 0 && !locked) 
             {
+                
                 Vector2Int direction = default;
                 if (Input.GetKeyDown(KeyCode.W)) direction = Vector2Int.up;
                 else if (Input.GetKeyDown(KeyCode.A)) direction = Vector2Int.left;
                 else if (Input.GetKeyDown(KeyCode.S)) direction = Vector2Int.down;
                 else if (Input.GetKeyDown(KeyCode.D)) direction = Vector2Int.right;
+                Debug.Log(direction);
                 if (direction != default)
                 {
                     move = StartCoroutine(MovePlayer(direction));
