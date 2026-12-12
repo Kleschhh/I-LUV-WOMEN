@@ -1,0 +1,302 @@
+ Assets/AssetsPreview.unity                         | 1572 [32m++++++++++++++++++++[m
+ .../Main/General/Materials/Vegetation/Berries.meta |    8 [32m+[m
+ .../Materials/Vegetation/Berries/Blueberry.mat     |  139 [32m++[m
+ .../Vegetation/Berries/Blueberry.mat.meta          |    8 [32m+[m
+ Assets/Main/General/Materials/Village.meta         |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_Corner.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_Corner.mat.meta   |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_Earth.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_Earth.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_Grass.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_Grass.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_Lane.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_Lane.mat.meta     |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_Paving.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_Paving.mat.meta   |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_Roof_Ash.mat |  142 [32m++[m
+ .../General/Materials/Village/BY_Roof_Ash.mat.meta |    8 [32m+[m
+ .../General/Materials/Village/BY_Roof_Chestnut.mat |  142 [32m++[m
+ .../Materials/Village/BY_Roof_Chestnut.mat.meta    |    8 [32m+[m
+ .../General/Materials/Village/BY_Roof_Clay.mat     |  142 [32m++[m
+ .../Materials/Village/BY_Roof_Clay.mat.meta        |    8 [32m+[m
+ .../General/Materials/Village/BY_Roof_Reed.mat     |  142 [32m++[m
+ .../Materials/Village/BY_Roof_Reed.mat.meta        |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_Sand.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_Sand.mat.meta     |    8 [32m+[m
+ .../General/Materials/Village/BY_Timber_Inlay.mat  |  142 [32m++[m
+ .../Materials/Village/BY_Timber_Inlay.mat.meta     |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_Tracks.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_Tracks.mat.meta   |    8 [32m+[m
+ .../General/Materials/Village/BY_Transition.mat    |  139 [32m++[m
+ .../Materials/Village/BY_Transition.mat.meta       |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_Verge.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_Verge.mat.meta    |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_awning.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_awning.mat.meta   |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_bark.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_bark.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_blue.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_blue.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_brick.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_brick.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_clay.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_clay.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_cream.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_cream.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_cut.mat   |  139 [32m++[m
+ .../Main/General/Materials/Village/BY_cut.mat.meta |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_dark.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_dark.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_dust.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_dust.mat.meta     |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_flower.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_flower.mat.meta   |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_glass.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_glass.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_honey.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_honey.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_iron.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_iron.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_ivory.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_ivory.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_leaf.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_leaf.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_leaf2.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_leaf2.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_linen.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_linen.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_metal.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_metal.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_moss.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_moss.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_oak.mat   |  139 [32m++[m
+ .../Main/General/Materials/Village/BY_oak.mat.meta |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_oak2.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_oak2.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_pine.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_pine.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_pot.mat   |  139 [32m++[m
+ .../Main/General/Materials/Village/BY_pot.mat.meta |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_red.mat   |  139 [32m++[m
+ .../Main/General/Materials/Village/BY_red.mat.meta |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_reed.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_reed.mat.meta     |    8 [32m+[m
+ .../General/Materials/Village/BY_reflection.mat    |  139 [32m++[m
+ .../Materials/Village/BY_reflection.mat.meta       |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_rope.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_rope.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_rust.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_rust.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_sage.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_sage.mat.meta     |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_shadow.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_shadow.mat.meta   |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_slate.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_slate.mat.meta    |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_slate2.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_slate2.mat.meta   |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_slate3.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_slate3.mat.meta   |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_stone.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_stone.mat.meta    |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_stone2.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_stone2.mat.meta   |    8 [32m+[m
+ .../Main/General/Materials/Village/BY_stone3.mat   |  139 [32m++[m
+ .../General/Materials/Village/BY_stone3.mat.meta   |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_sun.mat   |  139 [32m++[m
+ .../Main/General/Materials/Village/BY_sun.mat.meta |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_teal.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_teal.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_tile.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_tile.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_towel.mat |  139 [32m++[m
+ .../General/Materials/Village/BY_towel.mat.meta    |    8 [32m+[m
+ Assets/Main/General/Materials/Village/BY_wood.mat  |  139 [32m++[m
+ .../General/Materials/Village/BY_wood.mat.meta     |    8 [32m+[m
+ Assets/Main/General/Models/Vegetation/Berries.meta |    8 [32m+[m
+ .../Models/Vegetation/Berries/Blueberry.fbx        |  Bin [31m0[m -> [32m113884[m bytes
+ .../Models/Vegetation/Berries/Blueberry.fbx.meta   |  121 [32m++[m
+ Assets/Main/General/Models/Village.meta            |    8 [32m+[m
+ Assets/Main/General/Models/Village/Houses.meta     |    8 [32m+[m
+ .../Models/Village/Houses/House_01_Flax.fbx        |  Bin [31m0[m -> [32m475084[m bytes
+ .../Models/Village/Houses/House_01_Flax.fbx.meta   |  231 [32m+++[m
+ .../Models/Village/Houses/House_02_Blue_Lace.fbx   |  Bin [31m0[m -> [32m489276[m bytes
+ .../Village/Houses/House_02_Blue_Lace.fbx.meta     |  226 [32m+++[m
+ .../Models/Village/Houses/House_03_Sage.fbx        |  Bin [31m0[m -> [32m512204[m bytes
+ .../Models/Village/Houses/House_03_Sage.fbx.meta   |  246 [32m+++[m
+ .../Models/Village/Houses/House_04_Reed.fbx        |  Bin [31m0[m -> [32m464332[m bytes
+ .../Models/Village/Houses/House_04_Reed.fbx.meta   |  236 [32m+++[m
+ .../Models/Village/Houses/House_05_Pottery.fbx     |  Bin [31m0[m -> [32m441724[m bytes
+ .../Village/Houses/House_05_Pottery.fbx.meta       |  231 [32m+++[m
+ .../Models/Village/Houses/House_06_Red_Porch.fbx   |  Bin [31m0[m -> [32m561772[m bytes
+ .../Village/Houses/House_06_Red_Porch.fbx.meta     |  231 [32m+++[m
+ Assets/Main/General/Models/Village/Props.meta      |    8 [32m+[m
+ .../General/Models/Village/Props/Square_Bench.fbx  |  Bin [31m0[m -> [32m31884[m bytes
+ .../Models/Village/Props/Square_Bench.fbx.meta     |  136 [32m++[m
+ .../General/Models/Village/Props/Square_Board.fbx  |  Bin [31m0[m -> [32m105980[m bytes
+ .../Models/Village/Props/Square_Board.fbx.meta     |  181 [32m+++[m
+ .../General/Models/Village/Props/Square_Cart.fbx   |  Bin [31m0[m -> [32m114716[m bytes
+ .../Models/Village/Props/Square_Cart.fbx.meta      |  141 [32m++[m
+ .../General/Models/Village/Props/Square_Fence.fbx  |  Bin [31m0[m -> [32m228652[m bytes
+ .../Models/Village/Props/Square_Fence.fbx.meta     |  151 [32m++[m
+ .../General/Models/Village/Props/Square_Pots.fbx   |  Bin [31m0[m -> [32m170828[m bytes
+ .../Models/Village/Props/Square_Pots.fbx.meta      |  171 [32m+++[m
+ .../General/Models/Village/Props/Square_Stall.fbx  |  Bin [31m0[m -> [32m120988[m bytes
+ .../Models/Village/Props/Square_Stall.fbx.meta     |  151 [32m++[m
+ .../General/Models/Village/Props/Square_Well.fbx   |  Bin [31m0[m -> [32m247212[m bytes
+ .../Models/Village/Props/Square_Well.fbx.meta      |  206 [32m+++[m
+ .../Models/Village/Props/Square_Woodshed.fbx       |  Bin [31m0[m -> [32m84636[m bytes
+ .../Models/Village/Props/Square_Woodshed.fbx.meta  |  161 [32m++[m
+ Assets/Main/General/Models/Village/Tiles.meta      |    8 [32m+[m
+ .../Models/Village/Tiles/Village_Tile_Corner.fbx   |  Bin [31m0[m -> [32m20940[m bytes
+ .../Village/Tiles/Village_Tile_Corner.fbx.meta     |  126 [32m++[m
+ .../Models/Village/Tiles/Village_Tile_Grass.fbx    |  Bin [31m0[m -> [32m20924[m bytes
+ .../Village/Tiles/Village_Tile_Grass.fbx.meta      |  126 [32m++[m
+ .../Models/Village/Tiles/Village_Tile_Lane.fbx     |  Bin [31m0[m -> [32m20908[m bytes
+ .../Village/Tiles/Village_Tile_Lane.fbx.meta       |  126 [32m++[m
+ .../Models/Village/Tiles/Village_Tile_Paving.fbx   |  Bin [31m0[m -> [32m20940[m bytes
+ .../Village/Tiles/Village_Tile_Paving.fbx.meta     |  126 [32m++[m
+ .../Models/Village/Tiles/Village_Tile_Sand.fbx     |  Bin [31m0[m -> [32m20908[m bytes
+ .../Village/Tiles/Village_Tile_Sand.fbx.meta       |  126 [32m++[m
+ .../Models/Village/Tiles/Village_Tile_Tracks.fbx   |  Bin [31m0[m -> [32m20940[m bytes
+ .../Village/Tiles/Village_Tile_Tracks.fbx.meta     |  126 [32m++[m
+ .../Village/Tiles/Village_Tile_Transition.fbx      |  Bin [31m0[m -> [32m20972[m bytes
+ .../Village/Tiles/Village_Tile_Transition.fbx.meta |  126 [32m++[m
+ .../Models/Village/Tiles/Village_Tile_Verge.fbx    |  Bin [31m0[m -> [32m20924[m bytes
+ .../Village/Tiles/Village_Tile_Verge.fbx.meta      |  126 [32m++[m
+ .../Main/General/Prefabs/Vegetation/Berries.meta   |    8 [32m+[m
+ .../Prefabs/Vegetation/Berries/Blueberry.prefab    |   59 [32m+[m
+ .../Vegetation/Berries/Blueberry.prefab.meta       |    7 [32m+[m
+ Assets/Main/General/Prefabs/Village.meta           |    8 [32m+[m
+ Assets/Main/General/Prefabs/Village/Houses.meta    |    8 [32m+[m
+ .../Prefabs/Village/Houses/House_01_Flax.prefab    |   59 [32m+[m
+ .../Village/Houses/House_01_Flax.prefab.meta       |    7 [32m+[m
+ .../Village/Houses/House_02_Blue_Lace.prefab       |   59 [32m+[m
+ .../Village/Houses/House_02_Blue_Lace.prefab.meta  |    7 [32m+[m
+ .../Prefabs/Village/Houses/House_03_Sage.prefab    |   59 [32m+[m
+ .../Village/Houses/House_03_Sage.prefab.meta       |    7 [32m+[m
+ .../Prefabs/Village/Houses/House_04_Reed.prefab    |   59 [32m+[m
+ .../Village/Houses/House_04_Reed.prefab.meta       |    7 [32m+[m
+ .../Prefabs/Village/Houses/House_05_Pottery.prefab |   59 [32m+[m
+ .../Village/Houses/House_05_Pottery.prefab.meta    |    7 [32m+[m
+ .../Village/Houses/House_06_Red_Porch.prefab       |   59 [32m+[m
+ .../Village/Houses/House_06_Red_Porch.prefab.meta  |    7 [32m+[m
+ Assets/Main/General/Prefabs/Village/Props.meta     |    8 [32m+[m
+ .../Prefabs/Village/Props/Square_Bench.prefab      |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Bench.prefab.meta |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Board.prefab      |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Board.prefab.meta |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Cart.prefab       |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Cart.prefab.meta  |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Fence.prefab      |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Fence.prefab.meta |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Pots.prefab       |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Pots.prefab.meta  |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Stall.prefab      |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Stall.prefab.meta |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Well.prefab       |   59 [32m+[m
+ .../Prefabs/Village/Props/Square_Well.prefab.meta  |    7 [32m+[m
+ .../Prefabs/Village/Props/Square_Woodshed.prefab   |   59 [32m+[m
+ .../Village/Props/Square_Woodshed.prefab.meta      |    7 [32m+[m
+ Assets/Main/General/Prefabs/Village/Tiles.meta     |    8 [32m+[m
+ .../Village/Tiles/Village_Tile_Corner.prefab       |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Corner.prefab.meta  |    7 [32m+[m
+ .../Village/Tiles/Village_Tile_Grass.prefab        |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Grass.prefab.meta   |    7 [32m+[m
+ .../Prefabs/Village/Tiles/Village_Tile_Lane.prefab |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Lane.prefab.meta    |    7 [32m+[m
+ .../Village/Tiles/Village_Tile_Paving.prefab       |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Paving.prefab.meta  |    7 [32m+[m
+ .../Prefabs/Village/Tiles/Village_Tile_Sand.prefab |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Sand.prefab.meta    |    7 [32m+[m
+ .../Village/Tiles/Village_Tile_Tracks.prefab       |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Tracks.prefab.meta  |    7 [32m+[m
+ .../Village/Tiles/Village_Tile_Transition.prefab   |   59 [32m+[m
+ .../Tiles/Village_Tile_Transition.prefab.meta      |    7 [32m+[m
+ .../Village/Tiles/Village_Tile_Verge.prefab        |   59 [32m+[m
+ .../Village/Tiles/Village_Tile_Verge.prefab.meta   |    7 [32m+[m
+ .../Main/General/Textures/Vegetation/Berries.meta  |    8 [32m+[m
+ .../Vegetation/Berries/Blueberry_BaseColor.png     |  Bin [31m0[m -> [32m664170[m bytes
+ .../Berries/Blueberry_BaseColor.png.meta           |  119 [32m++[m
+ Assets/Main/General/Textures/Village.meta          |    8 [32m+[m
+ .../Main/General/Textures/Village/Fired_Clay.png   |  Bin [31m0[m -> [32m138469[m bytes
+ .../General/Textures/Village/Fired_Clay.png.meta   |  119 [32m++[m
+ .../Main/General/Textures/Village/Painted_Wood.png |  Bin [31m0[m -> [32m150931[m bytes
+ .../General/Textures/Village/Painted_Wood.png.meta |  119 [32m++[m
+ .../Main/General/Textures/Village/Reed_Thatch.png  |  Bin [31m0[m -> [32m139628[m bytes
+ .../General/Textures/Village/Reed_Thatch.png.meta  |  119 [32m++[m
+ .../Textures/Village/Roof_Ash_BaseColor.png        |  Bin [31m0[m -> [32m863016[m bytes
+ .../Textures/Village/Roof_Ash_BaseColor.png.meta   |  119 [32m++[m
+ .../General/Textures/Village/Roof_Ash_Height.png   |  Bin [31m0[m -> [32m1613284[m bytes
+ .../Textures/Village/Roof_Ash_Height.png.meta      |  119 [32m++[m
+ .../Village/Roof_Ash_MetallicSmoothness.png        |  Bin [31m0[m -> [32m745317[m bytes
+ .../Village/Roof_Ash_MetallicSmoothness.png.meta   |  119 [32m++[m
+ .../General/Textures/Village/Roof_Ash_Normal.png   |  Bin [31m0[m -> [32m1568046[m bytes
+ .../Textures/Village/Roof_Ash_Normal.png.meta      |  119 [32m++[m
+ .../Textures/Village/Roof_Ash_Roughness.png        |  Bin [31m0[m -> [32m319669[m bytes
+ .../Textures/Village/Roof_Ash_Roughness.png.meta   |  119 [32m++[m
+ .../Textures/Village/Roof_Chestnut_BaseColor.png   |  Bin [31m0[m -> [32m876401[m bytes
+ .../Village/Roof_Chestnut_BaseColor.png.meta       |  119 [32m++[m
+ .../Textures/Village/Roof_Chestnut_Height.png      |  Bin [31m0[m -> [32m1591313[m bytes
+ .../Textures/Village/Roof_Chestnut_Height.png.meta |  119 [32m++[m
+ .../Village/Roof_Chestnut_MetallicSmoothness.png   |  Bin [31m0[m -> [32m748712[m bytes
+ .../Roof_Chestnut_MetallicSmoothness.png.meta      |  119 [32m++[m
+ .../Textures/Village/Roof_Chestnut_Normal.png      |  Bin [31m0[m -> [32m1560861[m bytes
+ .../Textures/Village/Roof_Chestnut_Normal.png.meta |  119 [32m++[m
+ .../Textures/Village/Roof_Chestnut_Roughness.png   |  Bin [31m0[m -> [32m321501[m bytes
+ .../Village/Roof_Chestnut_Roughness.png.meta       |  119 [32m++[m
+ .../Textures/Village/Roof_Clay_BaseColor.png       |  Bin [31m0[m -> [32m937662[m bytes
+ .../Textures/Village/Roof_Clay_BaseColor.png.meta  |  119 [32m++[m
+ .../General/Textures/Village/Roof_Clay_Height.png  |  Bin [31m0[m -> [32m1554699[m bytes
+ .../Textures/Village/Roof_Clay_Height.png.meta     |  119 [32m++[m
+ .../Village/Roof_Clay_MetallicSmoothness.png       |  Bin [31m0[m -> [32m744069[m bytes
+ .../Village/Roof_Clay_MetallicSmoothness.png.meta  |  119 [32m++[m
+ .../General/Textures/Village/Roof_Clay_Normal.png  |  Bin [31m0[m -> [32m1749927[m bytes
+ .../Textures/Village/Roof_Clay_Normal.png.meta     |  119 [32m++[m
+ .../Textures/Village/Roof_Clay_Roughness.png       |  Bin [31m0[m -> [32m319780[m bytes
+ .../Textures/Village/Roof_Clay_Roughness.png.meta  |  119 [32m++[m
+ .../Textures/Village/Roof_Reed_BaseColor.png       |  Bin [31m0[m -> [32m1122160[m bytes
+ .../Textures/Village/Roof_Reed_BaseColor.png.meta  |  119 [32m++[m
+ .../General/Textures/Village/Roof_Reed_Height.png  |  Bin [31m0[m -> [32m1567011[m bytes
+ .../Textures/Village/Roof_Reed_Height.png.meta     |  119 [32m++[m
+ .../Village/Roof_Reed_MetallicSmoothness.png       |  Bin [31m0[m -> [32m752124[m bytes
+ .../Village/Roof_Reed_MetallicSmoothness.png.meta  |  119 [32m++[m
+ .../General/Textures/Village/Roof_Reed_Normal.png  |  Bin [31m0[m -> [32m1608320[m bytes
+ .../Textures/Village/Roof_Reed_Normal.png.meta     |  119 [32m++[m
+ .../Textures/Village/Roof_Reed_Roughness.png       |  Bin [31m0[m -> [32m326563[m bytes
+ .../Textures/Village/Roof_Reed_Roughness.png.meta  |  119 [32m++[m
+ .../General/Textures/Village/Rough_Plaster.png     |  Bin [31m0[m -> [32m145127[m bytes
+ .../Textures/Village/Rough_Plaster.png.meta        |  119 [32m++[m
+ .../Main/General/Textures/Village/Rubble_Stone.png |  Bin [31m0[m -> [32m136462[m bytes
+ .../General/Textures/Village/Rubble_Stone.png.meta |  119 [32m++[m
+ .../Textures/Village/Timber_Inlay_BaseColor.png    |  Bin [31m0[m -> [32m1790496[m bytes
+ .../Village/Timber_Inlay_BaseColor.png.meta        |  119 [32m++[m
+ .../Textures/Village/Timber_Inlay_Height.png       |  Bin [31m0[m -> [32m3764028[m bytes
+ .../Textures/Village/Timber_Inlay_Height.png.meta  |  119 [32m++[m
+ .../Village/Timber_Inlay_MetallicSmoothness.png    |  Bin [31m0[m -> [32m317393[m bytes
+ .../Timber_Inlay_MetallicSmoothness.png.meta       |  119 [32m++[m
+ .../Textures/Village/Timber_Inlay_Normal.png       |  Bin [31m0[m -> [32m620140[m bytes
+ .../Textures/Village/Timber_Inlay_Normal.png.meta  |  119 [32m++[m
+ .../Textures/Village/Timber_Inlay_Roughness.png    |  Bin [31m0[m -> [32m117011[m bytes
+ .../Village/Timber_Inlay_Roughness.png.meta        |  119 [32m++[m
+ .../General/Textures/Village/Village_Corner.png    |  Bin [31m0[m -> [32m231711[m bytes
+ .../Textures/Village/Village_Corner.png.meta       |  119 [32m++[m
+ .../General/Textures/Village/Village_Earth.png     |  Bin [31m0[m -> [32m520840[m bytes
+ .../Textures/Village/Village_Earth.png.meta        |  119 [32m++[m
+ .../General/Textures/Village/Village_Grass.png     |  Bin [31m0[m -> [32m1070745[m bytes
+ .../Textures/Village/Village_Grass.png.meta        |  119 [32m++[m
+ .../Main/General/Textures/Village/Village_Lane.png |  Bin [31m0[m -> [32m224347[m bytes
+ .../General/Textures/Village/Village_Lane.png.meta |  119 [32m++[m
+ .../General/Textures/Village/Village_Paving.png    |  Bin [31m0[m -> [32m193828[m bytes
+ .../Textures/Village/Village_Paving.png.meta       |  119 [32m++[m
+ .../Main/General/Textures/Village/Village_Sand.png |  Bin [31m0[m -> [32m121554[m bytes
+ .../General/Textures/Village/Village_Sand.png.meta |  119 [32m++[m
+ .../General/Textures/Village/Village_Tracks.png    |  Bin [31m0[m -> [32m230599[m bytes
+ .../Textures/Village/Village_Tracks.png.meta       |  119 [32m++[m
+ .../Textures/Village/Village_Transition.png        |  Bin [31m0[m -> [32m218344[m bytes
+ .../Textures/Village/Village_Transition.png.meta   |  119 [32m++[m
+ .../General/Textures/Village/Village_Verge.png     |  Bin [31m0[m -> [32m256273[m bytes
+ .../Textures/Village/Village_Verge.png.meta        |  119 [32m++[m
+ .../Main/General/Textures/Village/Woven_Linen.png  |  Bin [31m0[m -> [32m137711[m bytes
+ .../General/Textures/Village/Woven_Linen.png.meta  |  119 [32m++[m
+ 301 files changed, 20156 insertions(+)
