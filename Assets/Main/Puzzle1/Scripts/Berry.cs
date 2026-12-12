@@ -1,10 +1,12 @@
 using UnityEngine;
-
-public class Berry : MonoBehaviour, ICollectable
+namespace Puzzle1
 {
-    public void Collect(TilePlayer player)
+    public class Berry : MonoBehaviour, ICollectable
     {
-        player.moves++;
-        Destroy(gameObject);
+        public void Collect(TilePlayer player)
+        {
+            player.Moves++;
+            Destroy(gameObject);
+        }
     }
 }

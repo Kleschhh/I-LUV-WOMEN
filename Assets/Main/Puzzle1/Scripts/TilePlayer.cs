@@ -1,82 +1,101 @@
-using Puzzle1;
 using System.Collections;
+using TMPro;
 using UnityEngine;
-using static Puzzle1.TileMap;
-
-public class TilePlayer : MonoBehaviour
+namespace Puzzle1
 {
-    [SerializeField] TileMap tileMap;
-    [SerializeField] int targetCoins, startMoves;
-    [SerializeField] Vector2Int startPos;
-    [SerializeField] Transform player;
-    [SerializeField] float speed;
-    Vector2Int playerPos;
-    public int coins;
-    public int moves;
-    private void Start()
+    public class TilePlayer : MonoBehaviour
     {
-        moves = startMoves;
-        playerPos = startPos;
-        player.localPosition = XYToXZVector(startPos);
-    }
-    public IEnumerator MovePlayer(Vector2Int direction)
-    {
-        bool stop = false;
-        while (!stop)
+        public static TMP_Text coinsText, movesText;
+        [HideInInspector] public int targetCoins, startMoves;
+        [HideInInspector] public Vector2Int startPos;
+        [SerializeField] Transform player;
+        [SerializeField] float speed;
+        TileMap tileMap;
+        Vector2Int playerPos;
+        int coins;
+        public int Coins
         {
-            playerPos += direction;
-            if (!tileMap.InBounds(playerPos))
+            get => coins;
+            set
             {
-                playerPos -= direction;
-                break;
+                coins = value;
+                coinsText.text = $"Монеты: {coins}";
             }
-            
-            switch (tileMap.map[playerPos.x][playerPos.y])
-            {
-                case TileType.grass:
-                    stop = true;
-                    break;
-                case TileType.wall:
-                    playerPos -= direction;
-                    stop = true;
-                    break;
-            }
-            Vector3 target = XYToXZVector(playerPos);
-            while (player.localPosition != target)
-            {
-                player.localPosition = Vector3.MoveTowards(player.localPosition, target, speed * Time.deltaTime);
-                yield return new WaitForEndOfFrame();
-            }
-            if (tileMap.map[playerPos.x][playerPos.y] >= TileType.collectable)
-                tileMap.CollectCoin(playerPos.x, playerPos.y, this);
         }
-        if (coins == targetCoins && tileMap.map[playerPos.x][playerPos.y] == TileType.finish)
-            Finish();
-        move = null;
-    }
-    Vector3 XYToXZVector(Vector2 v, float y = 0)
-    {
-        return new Vector3(v.x, y, v.y);
-    }
-    void Finish()
-    {
-        Debug.Log("FINISHH");
-        enabled = false;
-    }
-    Coroutine move;
-    private void Update()
-    {
-        if (move == null && moves > 0) 
+        int moves;
+        public int Moves
         {
-            Vector2Int direction = default;
-            if (Input.GetKeyDown(KeyCode.W)) direction = Vector2Int.up;
-            else if (Input.GetKeyDown(KeyCode.A)) direction = Vector2Int.left;
-            else if (Input.GetKeyDown(KeyCode.S)) direction = Vector2Int.down;
-            else if (Input.GetKeyDown(KeyCode.D)) direction = Vector2Int.right;
-            if (direction != default)
+            get => moves;
+            set
             {
-                move = StartCoroutine(MovePlayer(direction));
-                moves--;
+                moves = value;
+                movesText.text = $"Ходов осталось: {moves}";
+            }
+        }
+        public static bool locked = false;
+        private void Start()
+        {
+            tileMap = GetComponent<TileMap>();
+            Coins = 0;
+            Moves = startMoves;
+            playerPos = startPos;
+            player.localPosition = XYToXZVector(startPos);
+        }
+        public IEnumerator MovePlayer(Vector2Int direction)
+        {
+            bool stop = false;
+            Vector2Int start = playerPos;
+            while (!stop)
+            {
+                playerPos += direction;
+                if (!tileMap.InBounds(playerPos))
+                {
+                    playerPos -= direction;
+                    break;
+                }
+
+                switch (tileMap.map[playerPos.x,playerPos.y])
+                {
+                    case TileType.wall:
+                        playerPos -= direction;
+                        stop = true;
+                        break;
+                    case TileType.grass:
+                        stop = true;
+                        break;
+                }
+                Vector3 target = XYToXZVector(playerPos);
+                while (player.localPosition != target)
+                {
+                    player.localPosition = Vector3.MoveTowards(player.localPosition, target, speed * Time.deltaTime);
+                    yield return new WaitForEndOfFrame();
+                }
+                if (tileMap.map[playerPos.x,playerPos.y] == TileType.collectable)
+                    tileMap.CollectCoin(playerPos.x, playerPos.y, this);
+            }
+            if (playerPos != start) Moves--;
+            if (Coins == targetCoins && tileMap.map[playerPos.x,playerPos.y] == TileType.finish)
+                Puzzle1Manager.@this.Finish();
+            move = null;
+        }
+        Vector3 XYToXZVector(Vector2 v, float y = 0)
+        {
+            return new Vector3(v.x, y, v.y);
+        }
+        Coroutine move;
+        private void Update()
+        {
+            if (move == null && Moves > 0 && !locked) 
+            {
+                Vector2Int direction = default;
+                if (Input.GetKeyDown(KeyCode.W)) direction = Vector2Int.up;
+                else if (Input.GetKeyDown(KeyCode.A)) direction = Vector2Int.left;
+                else if (Input.GetKeyDown(KeyCode.S)) direction = Vector2Int.down;
+                else if (Input.GetKeyDown(KeyCode.D)) direction = Vector2Int.right;
+                if (direction != default)
+                {
+                    move = StartCoroutine(MovePlayer(direction));
+                }
             }
         }
     }
