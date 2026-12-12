@@ -6,11 +6,15 @@
 
 ## Настройка в Unity
 
+<<<<<<< Updated upstream
 В сцене [MainMenu](../../Assets/Main/MainMenu/MainMenu.unity) у компонента MainMenu есть два независимых параметра. Music Volume задаёт начальную громкость музыки (0,52), Button Volume — громкость кнопок (0,55).
 
 В правом верхнем углу находится [«Золотая нить»](MusicVolume/Thread.png). Перетащите ромб влево, чтобы увеличить громкость, или вправо, чтобы уменьшить. Щелчок по динамику [отключает музыку](MusicVolume/ThreadMuted.png), повторный возвращает предыдущую громкость. В окнах выбора уровня и авторов регулятор скрыт.
 
 Объект `Main Menu → Music volume` содержит [MusicVolumeControl](../../Assets/Main/MainMenu/MusicVolumeControl.cs). Настройки игрока хранятся в PlayerPrefs под ключами `MainMenu.MusicLevel` и `MainMenu.MusicMuted`. Сохранённый уровень имеет приоритет над начальным значением из инспектора.
+=======
+В сцене [MainMenu](../../Assets/Main/MainMenu/MainMenu.unity) на компоненте MainMenu есть два независимых регулятора. Music Volume задаёт уровень фоновой музыки, Button Volume — уровень кнопок. Значения при запуске составляют 0,52 и 0,55 соответственно. Чтобы их изменить, выставьте нужные значения в инспекторе до запуска сцены.
+>>>>>>> Stashed changes
 
 | Действие | Звук |
 | --- | --- |

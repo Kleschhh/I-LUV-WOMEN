@@ -16,13 +16,18 @@ Use case: ui-mockup. Make one gorgeous polished, edge-to-edge 16:9 horizontal sc
 
 ## Материалы для сцены по концепту B
 
+<<<<<<< Updated upstream
 [Первый фон деревни](OriginalVillage.png)
+=======
+[Деревня](../../Assets/Main/MainMenu/Village.png)
+>>>>>>> Stashed changes
 
 Edit this reference game concept art into a clean 16:9 horizontal full bleed environment background plate for the game, same exact Kupala night scene, same quality, lighting and composition. REMOVE the woman completely, fill her place with the background. REMOVE ALL lettering, logo, buttons, gold UI elements and all blurring at left, replacing left third with clear continuous detailed village scenery with more distant thatched cottages and warm glowing windows. Leave NO people and NO UI. Keep the moon at x=49%, y=13%, birch leaves draped from above, starry blue teal sky, valley, water reflecting moonlight, cottages with glowing windows and fern meadow, near thatched Belarusian log house on the far right with the wooden fence. Preserve the empty path with warm dappled moonlight where her boots were, slightly widen this unobstructed empty patch of ground from x=56 to x=76%, bottom quarter of image, as we will place a character there later. Remove glowing firefly dots in foreground as we will add them dynamically. No text. Aim rich stylized hand-painted game art, less photorealistic.
 
 [Орнамент](../../Assets/Main/MainMenu/Fern.png)
 
 Extract and redraw ONLY the small symmetrical golden ornamental fern AND the shining flower motif immediately ABOVE the title from this concept art. Create a beautiful isolated high resolution, horizontal 4:1 wide single gold graphic game UI ornament with a TRANSPARENT background. A single luminous golden white wild flower on a curved stem centered between two graceful botanical curling fern fronds with many detailed fine pinnae and delicate tendrils, symmetrical, warm gold foil, subtle warm halo. Fill width, center, keep entire design uncropped, minimal padding. No letters, no title, no text, no lines below, no other elements, no scenery, no background. 
+<<<<<<< Updated upstream
 
 ## Пейзаж за трёхмерными домами
 
@@ -41,3 +46,5 @@ Use case: precise object edit for Unity game background. Edit IMAGE 1 ONLY, full
 [Текущий фон](../../Assets/Main/MainMenu/Village.png) получен во встроенном ImageGen по пейзажу после удаления деревьев.
 
 Lighting edit only. This is a painted 16:9 Unity game background plate. Preserve the input exactly, same camera, same framing, same placement of every element. Change ONLY the lighting and color temperature on the meadow, path, wildflowers and plants in the lower half of the picture. They are currently sunlit with bright yellow-orange daylight. Remove the daytime sunlight and warm golden highlights entirely from the grass, path, ferns, and hills. Relight them for a quiet late midnight scene. Aim 1.5 to 2 stops darker for those bright areas with subtle cool muted silver-blue moonlight on the earth path, deep forest greens with soft blue shadows, gently lit muted wildflowers, subtle cool dewy highlights along some grasses. No sunlight. No yellow pools of light on the path. Do not make the grass luminous teal or neon. Keep beautiful painterly detail even in shadows; the winding path must remain legible and at the exact same position in the lower center-right, it should look like natural dimly moonlit brown earth. Preserve the ORIGINAL upper night sky, its blue color, warm full moon, stars, clouds and horizon, the existing lake and its reflection, all silhouettes and the composition. No new trees, characters, buildings, lights, text, interface or objects. Full-bleed 16:9 landscape.
+=======
+>>>>>>> Stashed changes

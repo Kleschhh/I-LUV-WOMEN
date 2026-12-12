@@ -2565,6 +2565,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!4 &59500191 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1725258664506794024, guid: 866e2aaa39a4fdc4790a33d442ef0667, type: 3}
@@ -2644,6 +2645,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 734251649583702403, guid: fefe4230c3b68ef4ea62bd40c5fb2251, type: 3}
   m_PrefabInstance: {fileID: 68522972}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &99690484
 GameObject:
   m_ObjectHideFlags: 0
@@ -3025,6 +3028,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 171371190}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1 &192620873
 GameObject:
   m_ObjectHideFlags: 0
@@ -3057,6 +3061,8 @@ Transform:
   - {fileID: 1058810711}
   m_Father: {fileID: 1646828783}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &194462150
 GameObject:
   m_ObjectHideFlags: 0
@@ -3136,7 +3142,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 45
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -3152,6 +3162,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 194462150}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &227423801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3226,6 +3237,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 227423801}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &247479519
 GameObject:
   m_ObjectHideFlags: 0
@@ -3375,6 +3388,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253954570}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &268668520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3571,6 +3585,8 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &275099545
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3645,6 +3661,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 275099545}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &280113768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3809,6 +3826,8 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 286375368}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &304620563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3957,6 +3976,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 328618478}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &329033250
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4187,6 +4207,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9185231599660801757, guid: c47792c967e4a5d4d9c51b792b7f1af5, type: 3}
   m_PrefabInstance: {fileID: 358389470}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &359501386
 GameObject:
   m_ObjectHideFlags: 0
@@ -4342,7 +4364,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 52
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -4358,6 +4384,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 376168882}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!4 &420878864 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3464287879457233351, guid: 3ececcb4ca27af94d898959e33550ba4, type: 3}
@@ -4490,6 +4517,8 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+=======
+>>>>>>> Stashed changes
 --- !u!1 &481400740
 GameObject:
   m_ObjectHideFlags: 0
@@ -4569,6 +4598,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481400740}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &483370224
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4791,6 +4821,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3766412412779647826, guid: 2bf649f3c35b9a14bb477f184c3abb9c, type: 3}
   m_PrefabInstance: {fileID: 505808817}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &509944579
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4865,6 +4897,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 509944579}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &510027345
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4939,6 +4972,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 510027345}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &512766232
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5013,6 +5048,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3604145544900368809, guid: 8ce7ff8adb191b94b817a05a40d82cf2, type: 3}
   m_PrefabInstance: {fileID: 512766232}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &554768192
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5087,6 +5123,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3464287879457233351, guid: 3ececcb4ca27af94d898959e33550ba4, type: 3}
   m_PrefabInstance: {fileID: 554768192}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &575181429
 GameObject:
   m_ObjectHideFlags: 0
@@ -5166,7 +5204,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 52
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -5409,7 +5451,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 68
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -5425,6 +5471,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 608880642}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!4 &632559682 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3763886358664905674, guid: b5567ae7eddf6b34a9cdd9d386dac2c5, type: 3}
@@ -5668,6 +5715,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 670007163}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &674472608
 GameObject:
   m_ObjectHideFlags: 0
@@ -6181,7 +6230,10 @@ Transform:
   - {fileID: 1983891568}
   - {fileID: 1381556385}
   - {fileID: 32018058}
+<<<<<<< Updated upstream
   - {fileID: 1353141039}
+=======
+>>>>>>> Stashed changes
   - {fileID: 1231490143}
   - {fileID: 1175210470}
   - {fileID: 164320522}
@@ -6346,6 +6398,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &821811774
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6537,6 +6590,8 @@ RectTransform:
   m_AnchoredPosition: {x: 412, y: 0}
   m_SizeDelta: {x: 72, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &865083033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6764,7 +6819,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 162
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -6818,7 +6877,10 @@ Transform:
   - {fileID: 1499531263}
   - {fileID: 1690658201}
   - {fileID: 509944580}
+<<<<<<< Updated upstream
   - {fileID: 670007164}
+=======
+>>>>>>> Stashed changes
   - {fileID: 1660664630}
   - {fileID: 275099546}
   - {fileID: 2023776073}
@@ -6964,6 +7026,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d61ce7460a6a5f0498e7b5686e55a3ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MainMenu
+<<<<<<< Updated upstream
+=======
+  theme: {fileID: 8300000, guid: 83de58eaaad1a0c4098181d1a80c0163, type: 3}
+  confirmSound: {fileID: 8300000, guid: 3416e0fb63443314f98ff421a021dc9b, type: 3}
+  selectSound: {fileID: 8300000, guid: da5d017c7d8f4444b8127d112d376288, type: 3}
+  backSound: {fileID: 8300000, guid: 2b56e4d329923334490af6004ac9cb8b, type: 3}
+  musicVolume: 0.52
+  buttonVolume: 0.55
+>>>>>>> Stashed changes
   play: {fileID: 1647437889}
   credits: {fileID: 1260405617}
   quit: {fileID: 1048892602}
@@ -6972,6 +7043,7 @@ MonoBehaviour:
   overlay: {fileID: 359501386}
   levels: {fileID: 674472608}
   authors: {fileID: 101866749}
+<<<<<<< Updated upstream
   musicControl: {fileID: 1295521621}
   theme: {fileID: 8300000, guid: 83de58eaaad1a0c4098181d1a80c0163, type: 3}
   confirmSound: {fileID: 8300000, guid: 3416e0fb63443314f98ff421a021dc9b, type: 3}
@@ -6979,6 +7051,8 @@ MonoBehaviour:
   backSound: {fileID: 8300000, guid: 2b56e4d329923334490af6004ac9cb8b, type: 3}
   musicVolume: 0.52
   buttonVolume: 0.55
+=======
+>>>>>>> Stashed changes
 --- !u!114 &903907331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7057,7 +7131,10 @@ RectTransform:
   m_Children:
   - {fileID: 1128486304}
   - {fileID: 99690486}
+<<<<<<< Updated upstream
   - {fileID: 1295521622}
+=======
+>>>>>>> Stashed changes
   - {fileID: 359501387}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7215,6 +7292,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 908707321}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &925178386
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7624,6 +7702,8 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1004105375}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1048892598
 GameObject:
   m_ObjectHideFlags: 0
@@ -7710,9 +7790,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1048892598}
   m_Enabled: 1
   m_EditorHideFlags: 0
+<<<<<<< Updated upstream
   m_Script: {fileID: 11500000, guid: 9570776ad8fb4ca4da724fb173176868, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MenuButton
+=======
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+>>>>>>> Stashed changes
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -7722,6 +7808,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
+<<<<<<< Updated upstream
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
@@ -7729,6 +7816,15 @@ MonoBehaviour:
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
+=======
+    m_NormalColor: {r: 0, g: 0, b: 0, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.14
+>>>>>>> Stashed changes
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -7745,6 +7841,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+<<<<<<< Updated upstream
 --- !u!1001 &1058810710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7815,6 +7912,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1889832464880250482, guid: 383df7471abd2504ca0c77f2628efaa2, type: 3}
   m_PrefabInstance: {fileID: 1058810710}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1079772274
 GameObject:
   m_ObjectHideFlags: 0
@@ -7890,6 +7989,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1079772274}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &1094649511
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7952,6 +8052,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3604145544900368809, guid: 8ce7ff8adb191b94b817a05a40d82cf2, type: 3}
   m_PrefabInstance: {fileID: 1094649511}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1103955682
 GameObject:
   m_ObjectHideFlags: 0
@@ -8254,11 +8356,14 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128486303}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!4 &1134387602 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3604145544900368809, guid: 8ce7ff8adb191b94b817a05a40d82cf2, type: 3}
   m_PrefabInstance: {fileID: 1843374695}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1172579011
 GameObject:
   m_ObjectHideFlags: 0
@@ -8338,7 +8443,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 52
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -8507,7 +8616,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 45
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -8533,7 +8646,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1211262177}
   - component: {fileID: 1211262176}
+<<<<<<< Updated upstream
   - component: {fileID: 1211262178}
+=======
+>>>>>>> Stashed changes
   m_Layer: 0
   m_Name: Lantern
   m_TagString: Untagged
@@ -8552,7 +8668,11 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.76, b: 0.48, a: 1}
+<<<<<<< Updated upstream
   m_Intensity: 0.49
+=======
+  m_Intensity: 1.02
+>>>>>>> Stashed changes
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8621,6 +8741,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!114 &1211262178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8650,6 +8771,8 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1217076313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8724,6 +8847,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 1217076313}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1 &1221812282
 GameObject:
   m_ObjectHideFlags: 0
@@ -8814,6 +8938,8 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1221812282}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1231082560
 GameObject:
   m_ObjectHideFlags: 0
@@ -8826,7 +8952,11 @@ GameObject:
   - component: {fileID: 1231082563}
   - component: {fileID: 1231082562}
   m_Layer: 0
+<<<<<<< Updated upstream
   m_Name: Moonlit valley
+=======
+  m_Name: Village placeholder
+>>>>>>> Stashed changes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9057,7 +9187,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 68
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -9073,6 +9207,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243127298}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &1244616752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9229,6 +9364,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3057791774906390001, guid: 542d816fbb33da341a1b738cc8a177b4, type: 3}
   m_PrefabInstance: {fileID: 1251831741}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1260405613
 GameObject:
   m_ObjectHideFlags: 0
@@ -9315,9 +9452,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1260405613}
   m_Enabled: 1
   m_EditorHideFlags: 0
+<<<<<<< Updated upstream
   m_Script: {fileID: 11500000, guid: 9570776ad8fb4ca4da724fb173176868, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MenuButton
+=======
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+>>>>>>> Stashed changes
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -9327,6 +9470,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
+<<<<<<< Updated upstream
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
@@ -9334,6 +9478,15 @@ MonoBehaviour:
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
+=======
+    m_NormalColor: {r: 0, g: 0, b: 0, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.14
+>>>>>>> Stashed changes
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -9350,6 +9503,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+<<<<<<< Updated upstream
 --- !u!1001 &1262563273
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9494,6 +9648,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3124520431889528543, guid: d29f28fa98d41bb4a9468e437e76632f, type: 3}
   m_PrefabInstance: {fileID: 925178386}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1335860163
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9568,6 +9724,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 1335860163}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1 &1341012487
 GameObject:
   m_ObjectHideFlags: 0
@@ -9693,6 +9850,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1343962550
 GameObject:
   m_ObjectHideFlags: 0
@@ -9783,6 +9942,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1350505927
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9955,6 +10115,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 295561206658140132, guid: a80077561e190cd4fbc86bebf66da0bb, type: 3}
   m_PrefabInstance: {fileID: 1353141038}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1353575323
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10103,6 +10265,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 1370908435}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1374821588
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10177,6 +10340,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 734251649583702403, guid: fefe4230c3b68ef4ea62bd40c5fb2251, type: 3}
   m_PrefabInstance: {fileID: 1374821588}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1374920336
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10251,6 +10416,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 1374920336}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1380520963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10325,6 +10491,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 1380520963}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1381556384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10399,6 +10567,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6786139909732003375, guid: 98234b824995fbb41bec0beec6ed75c3, type: 3}
   m_PrefabInstance: {fileID: 1381556384}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1389722670
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10473,6 +10642,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 734251649583702403, guid: fefe4230c3b68ef4ea62bd40c5fb2251, type: 3}
   m_PrefabInstance: {fileID: 1389722670}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1397595027
 GameObject:
   m_ObjectHideFlags: 0
@@ -10552,7 +10723,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 52
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -10568,6 +10743,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1397595027}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1 &1420851989
 GameObject:
   m_ObjectHideFlags: 0
@@ -10681,6 +10857,8 @@ RectTransform:
   m_AnchoredPosition: {x: 188, y: 0}
   m_SizeDelta: {x: 324, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1432616392
 GameObject:
   m_ObjectHideFlags: 0
@@ -10760,7 +10938,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 52
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -10776,6 +10958,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1432616392}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &1436897987
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10850,6 +11033,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 1436897987}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1438302005
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10924,6 +11109,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 1438302005}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1440017154
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11072,6 +11258,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 734251649583702403, guid: fefe4230c3b68ef4ea62bd40c5fb2251, type: 3}
   m_PrefabInstance: {fileID: 1449894728}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1471690025
 GameObject:
   m_ObjectHideFlags: 0
@@ -11521,6 +11709,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1544472000}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1 &1557257213
 GameObject:
   m_ObjectHideFlags: 0
@@ -11556,6 +11745,8 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 34, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1583109035
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11640,7 +11831,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1591398390}
   - component: {fileID: 1591398389}
+<<<<<<< Updated upstream
   - component: {fileID: 1591398391}
+=======
+>>>>>>> Stashed changes
   m_Layer: 0
   m_Name: Window light
   m_TagString: Untagged
@@ -11659,7 +11853,11 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.59, b: 0.24, a: 1}
+<<<<<<< Updated upstream
   m_Intensity: 0.27
+=======
+  m_Intensity: 0.78
+>>>>>>> Stashed changes
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -11728,6 +11926,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!114 &1591398391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11831,6 +12030,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3464287879457233351, guid: 3ececcb4ca27af94d898959e33550ba4, type: 3}
   m_PrefabInstance: {fileID: 1596807883}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1596851850
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11861,7 +12062,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9185231599660801757, guid: c47792c967e4a5d4d9c51b792b7f1af5, type: 3}
       propertyPath: m_LocalPosition.y
+<<<<<<< Updated upstream
       value: -0.222
+=======
+      value: -0.145
+>>>>>>> Stashed changes
       objectReference: {fileID: 0}
     - target: {fileID: 9185231599660801757, guid: c47792c967e4a5d4d9c51b792b7f1af5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11905,6 +12110,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9185231599660801757, guid: c47792c967e4a5d4d9c51b792b7f1af5, type: 3}
   m_PrefabInstance: {fileID: 1596851850}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1608150061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11992,6 +12198,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 171807232550978747, guid: 9a67be41b5ad3e24182b0797cebbbc8f, type: 3}
   m_PrefabInstance: {fileID: 1633843716}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1628609825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12066,6 +12274,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3604145544900368809, guid: 8ce7ff8adb191b94b817a05a40d82cf2, type: 3}
   m_PrefabInstance: {fileID: 1628609825}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1633843716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12351,6 +12560,8 @@ Transform:
   - {fileID: 192620874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1647437885
 GameObject:
   m_ObjectHideFlags: 0
@@ -12437,9 +12648,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1647437885}
   m_Enabled: 1
   m_EditorHideFlags: 0
+<<<<<<< Updated upstream
   m_Script: {fileID: 11500000, guid: 9570776ad8fb4ca4da724fb173176868, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MenuButton
+=======
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+>>>>>>> Stashed changes
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -12449,6 +12666,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
+<<<<<<< Updated upstream
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
@@ -12456,6 +12674,15 @@ MonoBehaviour:
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
+=======
+    m_NormalColor: {r: 0, g: 0, b: 0, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.14
+>>>>>>> Stashed changes
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -12697,6 +12924,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5701055564445217155, guid: 931e592cb203d1041a4b5e325aeacc4e, type: 3}
   m_PrefabInstance: {fileID: 1690658200}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1702146719
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12779,6 +13007,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 991331964251671371, guid: bc0a30744da4b29478426c879e9ab4b3, type: 3}
   m_PrefabInstance: {fileID: 1702146719}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1726808487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12927,6 +13157,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 1727806964}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &1739283615
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13083,6 +13314,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 734251649583702403, guid: fefe4230c3b68ef4ea62bd40c5fb2251, type: 3}
   m_PrefabInstance: {fileID: 1748860425}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1754435103
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13301,6 +13534,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1801945599}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &1816082649
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13459,6 +13693,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ce7ff8adb191b94b817a05a40d82cf2, type: 3}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1897267207
 GameObject:
   m_ObjectHideFlags: 0
@@ -13469,7 +13705,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1897267209}
   - component: {fileID: 1897267208}
+<<<<<<< Updated upstream
   - component: {fileID: 1897267210}
+=======
+>>>>>>> Stashed changes
   m_Layer: 0
   m_Name: Moon
   m_TagString: Untagged
@@ -13488,7 +13727,11 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 0.42, g: 0.76, b: 1, a: 1}
+<<<<<<< Updated upstream
   m_Intensity: 1.1
+=======
+  m_Intensity: 1.46
+>>>>>>> Stashed changes
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -13557,6 +13800,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!114 &1897267210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13586,6 +13830,8 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1906036511
 GameObject:
   m_ObjectHideFlags: 0
@@ -13636,6 +13882,7 @@ MonoBehaviour:
   degrees: 2.5
   speed: 1.8
   nightTint: {r: 0.55, g: 0.45, b: 0.235, a: 1}
+<<<<<<< Updated upstream
 --- !u!1001 &1947518580
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13705,6 +13952,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 866e2aaa39a4fdc4790a33d442ef0667, type: 3}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &1983891567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13887,6 +14136,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952911505224134083, guid: dcfe81e6ef738fb479a6129c6e782c59, type: 3}
   m_PrefabInstance: {fileID: 2023776072}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &2027743079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14125,6 +14375,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2424838046132748039, guid: e661d8f37fb65a64ea4fe2c365dc4588, type: 3}
   m_PrefabInstance: {fileID: 2039021623}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &2055779006
 GameObject:
   m_ObjectHideFlags: 0
@@ -14204,7 +14456,11 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
+<<<<<<< Updated upstream
     m_MaxSize: 45
+=======
+    m_MaxSize: 40
+>>>>>>> Stashed changes
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -14440,6 +14696,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2095126015}
   m_CullTransparentMesh: 1
+<<<<<<< Updated upstream
 --- !u!1001 &2095170036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14657,6 +14914,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 734251649583702403, guid: fefe4230c3b68ef4ea62bd40c5fb2251, type: 3}
   m_PrefabInstance: {fileID: 2115130735}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &2118572146
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14745,4 +15004,7 @@ SceneRoots:
   - {fileID: 58255572}
   - {fileID: 786312653}
   - {fileID: 903907334}
+<<<<<<< Updated upstream
   - {fileID: 1646828783}
+=======
+>>>>>>> Stashed changes
