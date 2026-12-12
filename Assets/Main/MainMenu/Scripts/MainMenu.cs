@@ -1,6 +1,6 @@
+using Hackathon.Intro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Hackathon.Menu
@@ -18,6 +18,7 @@ namespace Hackathon.Menu
 
         Button opener;
         AudioSource music, buttons;
+        bool startingStory;
 
         void Awake()
         {
@@ -40,11 +41,11 @@ namespace Hackathon.Menu
 
         void StartStory()
         {
-            if (SceneManager.LoadSceneAsync("IntroCutscene") != null)
-            {
-                firstLevel.interactable = false;
-                Click(selectSound);
-            }
+            if (startingStory) return;
+            startingStory = true;
+            firstLevel.interactable = back.interactable = false;
+            Click(selectSound);
+            IrisTransition.CloseToIntro();
         }
 
         void Start()
@@ -77,6 +78,7 @@ namespace Hackathon.Menu
 
         void Close()
         {
+            if (startingStory) return;
             Click(backSound);
             overlay.SetActive(false);
             actions.interactable = actions.blocksRaycasts = true;

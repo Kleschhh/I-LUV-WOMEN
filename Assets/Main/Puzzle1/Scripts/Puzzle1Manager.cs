@@ -1,12 +1,10 @@
-using TMPro;
 using UnityEngine;
 namespace Puzzle1
 {
     public class Puzzle1Manager : MonoBehaviour
     {
         [SerializeField] GameObject[] levels;
-        [SerializeField] TMP_Text coinsText, movesText;
-        [SerializeField] GameObject restartButton, continueButton, retryMenu;
+        [SerializeField] GameObject movesPanel, restartButton, continueButton, retryAfterLossButton;
         GameObject currLevelObj;
         public int currLevel;
         public static Puzzle1Manager @this;
@@ -16,12 +14,14 @@ namespace Puzzle1
         }
         void Start()
         {
-            TilePlayer.coinsText = coinsText;
-            TilePlayer.movesText = movesText;
             StartLevel();
         }
-        void StartLevel()
+        public void StartLevel()
         {
+            retryAfterLossButton.SetActive(false);
+            movesPanel.SetActive(true);
+            continueButton.SetActive(false);
+            restartButton.SetActive(true);
             if (currLevelObj) Destroy(currLevelObj);
             currLevelObj = Instantiate(levels[currLevel]);
         }
@@ -52,8 +52,8 @@ namespace Puzzle1
         {
             DisablePlayer();
             restartButton.SetActive(false);
-            retryMenu.SetActive(true);
-        }    
-
+            movesPanel.SetActive(false);
+            retryAfterLossButton.SetActive(true);
+        }
     }
 }

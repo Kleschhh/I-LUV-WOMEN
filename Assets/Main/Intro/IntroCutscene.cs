@@ -40,6 +40,7 @@ namespace Hackathon.Intro
 
         int line = -1;
         float elapsed, duration, shotTime, finalStart;
+        float musicLevel;
         Shot shot;
         MaterialPropertyBlock expression;
         bool ready;
@@ -49,9 +50,10 @@ namespace Hackathon.Intro
             subtitles.alpha = 0;
             Cut(wide);
             duration = wide.seconds;
-            yield return transition.Prepare();
+            yield return transition.RevealIntro();
             skip.onClick.AddListener(Leave);
-            music.volume = MusicVolumeControl.SavedVolume * .55f;
+            musicLevel = MusicVolumeControl.SavedVolume * .55f;
+            music.volume = musicLevel;
             if (music.clip) music.Play();
             expression = new MaterialPropertyBlock();
             ready = true;
@@ -84,6 +86,10 @@ namespace Hackathon.Intro
             }
 
             elapsed += Time.unscaledDeltaTime;
+            // Keep the music low through pauses between consecutive voice clips.
+            bool narrated = line >= 0 && line < Lines.Length && line < narration.Length && narration[line];
+            float target = narrated ? musicLevel * .6f : musicLevel;
+            music.volume = Mathf.MoveTowards(music.volume, target, Time.unscaledDeltaTime * .6f);
             if (line == Lines.Length - 1)
             {
                 // A quick click on the preceding thought still leaves room for the push-in.

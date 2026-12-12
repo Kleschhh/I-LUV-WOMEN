@@ -1,12 +1,10 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Puzzle1
 {
     public class TilePlayer : MonoBehaviour
     {
-        public static TMP_Text coinsText, movesText;
         [HideInInspector] public int targetCoins, startMoves;
         [HideInInspector] public Vector2Int startPos;
         [SerializeField] Transform player;
@@ -22,24 +20,16 @@ namespace Puzzle1
         bool moving;
         TileMap tileMap;
         Vector2Int playerPos;
-        static int coins;
-        public static int Coins
-        {
-            get => coins;
-            set
-            {
-                coins = value;
-                coinsText.text = $"Монеты: {coins}";
-            }
-        }
+        public static int Coins { get; set; }
+        public static event System.Action<int> MovesChanged;
         static int moves;
         public static int Moves
         {
             get => moves;
             set
             {
-                moves = value > 0 ? value : 0;
-                movesText.text = $"Ходов осталось: {moves}";
+                moves = Mathf.Max(0, value);
+                MovesChanged?.Invoke(moves);
             }
         }
 
