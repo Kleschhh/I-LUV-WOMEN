@@ -3,9 +3,9 @@ namespace Puzzle1
 {
     public class Coin : MonoBehaviour, ICollectable
     {
-        public void Collect(TilePlayer player)
+        public void Collect()
         {
-            player.Coins++;
+            TilePlayer.Coins++;
             Destroy(gameObject);
         }
     }
