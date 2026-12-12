@@ -6,7 +6,7 @@ namespace Puzzle1
     {
         [SerializeField] GameObject[] levels;
         [SerializeField] TMP_Text coinsText, movesText;
-        [SerializeField] GameObject restartButton, continueButton;
+        [SerializeField] GameObject restartButton, continueButton, retryMenu;
         TilePlayer player;
         GameObject currLevelObj;
         public int currLevel;
@@ -21,27 +21,27 @@ namespace Puzzle1
             TilePlayer.movesText = movesText;
             StartLevel();
         }
-        public void StartLevel(int level)
+        void StartLevel()
         {
             if (currLevelObj) Destroy(currLevelObj);
-            currLevelObj = Instantiate(levels[level]);
+            currLevelObj = Instantiate(levels[currLevel]);
             player = currLevelObj.GetComponent<TilePlayer>();
         }
-        public void StartLevel()
+        public void DisablePlayerLocal()
         {
-            StartLevel(currLevel);
+            DisablePlayer();
         }
-        public static  void DisablePlayer()
+        public static void DisablePlayer()
         {
             TilePlayer.locked = true;
+        }
+        public void EnablePlayerLocal()
+        {
+            EnablePlayer();
         }
         public static void EnablePlayer()
         {
             TilePlayer.locked = false;
-        }
-        public static void TogglePlayer()
-        {
-            TilePlayer.locked = !TilePlayer.locked;
         }
         public void Finish()
         {
@@ -50,6 +50,12 @@ namespace Puzzle1
             restartButton.SetActive(false);
             continueButton.SetActive(true);
         }
+        public void Retry()
+        {
+            DisablePlayer();
+            restartButton.SetActive(false);
+            retryMenu.SetActive(true);
+        }    
 
     }
 }

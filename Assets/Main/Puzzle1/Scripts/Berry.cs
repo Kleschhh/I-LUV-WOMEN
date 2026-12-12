@@ -3,9 +3,9 @@ namespace Puzzle1
 {
     public class Berry : MonoBehaviour, ICollectable
     {
-        public void Collect(TilePlayer player)
+        public void Collect()
         {
-            player.Moves++;
+            TilePlayer.Moves++;
             Destroy(gameObject);
         }
     }

@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+namespace Puzzle1
+{
 public enum TileType
 {
     start = -1,
@@ -8,10 +10,9 @@ public enum TileType
     grass = 2,
     finish = 3,
     collectable = 4,
+    water=5
 
 }
-namespace Puzzle1
-{
     public class TileMap : MonoBehaviour
     {
         [NonSerialized] [HideInInspector] public GameObject[,] tileObjects;
@@ -39,14 +40,14 @@ namespace Puzzle1
             v2.Clamp(Vector2Int.zero, new Vector2Int(xSize, ySize) - Vector2Int.one);
             return v == v2;
         }
-        public void CollectCoin(int n, int m, TilePlayer who)
+        public void CollectCoin(int n, int m)
         {
             map[n,m] = TileType.none;
-            tileObjects[n, m].GetComponent<ICollectable>().Collect(who);
+            tileObjects[n, m].GetComponent<ICollectable>().Collect();
         }
     }
     public interface ICollectable
     {
-        public abstract void Collect(TilePlayer player);
+        public abstract void Collect();
     }
 }

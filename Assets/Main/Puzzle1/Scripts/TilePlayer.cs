@@ -12,8 +12,8 @@ namespace Puzzle1
         [SerializeField] float speed;
         TileMap tileMap;
         Vector2Int playerPos;
-        int coins;
-        public int Coins
+        static int coins;
+        public static int Coins
         {
             get => coins;
             set
@@ -22,16 +22,17 @@ namespace Puzzle1
                 coinsText.text = $"Монеты: {coins}";
             }
         }
-        int moves;
-        public int Moves
+        static int moves;
+        public static int Moves
         {
             get => moves;
             set
             {
-                moves = value;
+                moves = value > 0 ? value : 0;
                 movesText.text = $"Ходов осталось: {moves}";
             }
         }
+
         public static bool locked = false;
         private void Start()
         {
@@ -63,6 +64,9 @@ namespace Puzzle1
                     case TileType.grass:
                         stop = true;
                         break;
+                    case TileType.water:
+                        stop = true;
+                        break;
                 }
                 Vector3 target = XYToXZVector(playerPos);
                 while (player.localPosition != target)
@@ -70,13 +74,19 @@ namespace Puzzle1
                     player.localPosition = Vector3.MoveTowards(player.localPosition, target, speed * Time.deltaTime);
                     yield return new WaitForEndOfFrame();
                 }
+                if (tileMap.map[playerPos.x, playerPos.y] == TileType.water)
+                {
+                    Moves = 0;
+                    // "анимация тонуния"
+                }
                 if (tileMap.map[playerPos.x,playerPos.y] == TileType.collectable)
-                    tileMap.CollectCoin(playerPos.x, playerPos.y, this);
+                    tileMap.CollectCoin(playerPos.x, playerPos.y);
             }
             if (playerPos != start) Moves--;
             else { }// "анимация невозмоности движения"
             if (Coins >= targetCoins && tileMap.map[playerPos.x,playerPos.y] == TileType.finish)
                 Puzzle1Manager.@this.Finish();
+            else if (Moves == 0) Puzzle1Manager.@this.Retry();
             move = null;
         }
         Vector3 XYToXZVector(Vector2 v, float y = 0)
