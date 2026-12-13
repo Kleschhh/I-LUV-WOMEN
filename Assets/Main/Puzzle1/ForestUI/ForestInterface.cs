@@ -3,28 +3,28 @@ using UnityEngine.UI;
 
 namespace Puzzle1
 {
-    // Lives on the forest prefab only. The existing controls own progression and retry logic.
+    // The manager owns the current level and the scene controls, including retry.
     public sealed class ForestInterface : MonoBehaviour
     {
         public Text moves, title, caption, actionLabel;
         public Button restart, action;
         public GameObject counter, dialog;
         Puzzle1Manager manager;
-        GameObject original;
+        Canvas original;
+        bool originalEnabled;
         int state = -1;
 
         void OnEnable()
         {
             manager = Puzzle1Manager.@this;
-            if (!manager) return;
-            var canvas = manager.DefaultHud;
-            if (!canvas) return;
-            original = canvas.gameObject;
+            if (!manager || !manager.SceneCanvas) return;
+            original = manager.SceneCanvas;
+            originalEnabled = original.enabled;
+            original.enabled = false;
             restart.onClick.AddListener(manager.StartLevel);
             action.onClick.AddListener(manager.StartLevel);
             TilePlayer.MovesChanged += ShowMoves;
             ShowMoves(TilePlayer.Moves);
-            original.SetActive(false);
             GetComponent<Canvas>().enabled = true;
             RefreshDialog();
         }
@@ -37,7 +37,7 @@ namespace Puzzle1
                 restart.onClick.RemoveListener(manager.StartLevel);
                 action.onClick.RemoveListener(manager.StartLevel);
             }
-            if (original && original.scene.isLoaded) original.SetActive(true);
+            if (original) original.enabled = originalEnabled;
         }
 
         void ShowMoves(int count)
@@ -52,7 +52,7 @@ namespace Puzzle1
 
         void RefreshDialog()
         {
-            int next = manager.HasWon ? 1 : manager.NeedsRetry ? 2 : 0;
+            int next = manager.ShowingContinue ? 1 : manager.ShowingRetry ? 2 : 0;
             if (next == state) return;
             state = next;
             counter.SetActive(state == 0);

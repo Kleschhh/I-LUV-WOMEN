@@ -3849,7 +3849,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 34
+    maxNumParticles: 17
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 1
@@ -3971,7 +3971,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 3.45
+      scalar: 1.725
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -67988,7 +67988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Effects.MeadowFlight
   species: 0
-  count: 3
+  count: 2
   seed: 62
   wingspan: 0.130032
   palette:
@@ -74153,7 +74153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Effects.MeadowFlight
   species: 0
-  count: 3
+  count: 1
   seed: 87
   wingspan: 0.136224
   palette:
@@ -89325,7 +89325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Effects.MeadowFlight
   species: 0
-  count: 2
+  count: 1
   seed: 121
   wingspan: 0.114552006
   palette:
@@ -110279,7 +110279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Effects.MeadowFlight
   species: 0
-  count: 2
+  count: 1
   seed: 96
   wingspan: 0.12229201
   palette:

@@ -6,6 +6,7 @@ Shader "Hackathon/Tutorial/Forest breeze"
         _Cutoff("Cutout", Range(0,1)) = .39
         _Height("Crown height range", Vector) = (0,1,0,0)
         _Sun("Pool of light", Float) = 1
+        _Autumn("Autumn amber", Range(0,1)) = 0
         _Bend("Sway in metres, inverse height, free movement, hanging", Vector) = (.025,3,0,1)
         [Toggle(_GROVE)] _Grove("Painted moonlight",Float) = 0
     }
@@ -19,7 +20,7 @@ Shader "Hackathon/Tutorial/Forest breeze"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         CBUFFER_START(UnityPerMaterial)
             float4 _Height, _Bend;
-            float _Cutoff, _Sun, _Grove;
+            float _Cutoff, _Sun, _Grove, _Autumn;
         CBUFFER_END
         struct Attributes {
             float3 positionOS:POSITION;
@@ -107,6 +108,13 @@ Shader "Hackathon/Tutorial/Forest breeze"
                 {
                     half value=dot(leaf,half3(.26,.64,.1));
                     leaf=lerp(leaf,value.xxx,.278)+half3(.001,.008,.012);
+                }
+                // Keep the cool shade under the lit copper and amber crowns.
+                if (_Autumn > 0) {
+                    half value = dot(c.rgb,half3(.24,.65,.11));
+                    half glow = saturate(sun*.78 + .19*rise + mottling*.42);
+                    half3 hue = lerp(half3(.095,.028,.05),lerp(half3(1.37,.21,.038),half3(1.8,.87,.15),saturate(.38+2*mottling+value*.64)),glow*glow);
+                    leaf = lerp(leaf,hue*(.14+value)*_Sun+half3(.006,.009,.021),_Autumn);
                 }
                 return half4(leaf,1);
                 #else
