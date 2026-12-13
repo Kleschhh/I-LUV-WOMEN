@@ -99,7 +99,7 @@ namespace Hackathon.Intro
             }
             curtain.color = Color.black;
             yield return new WaitForSecondsRealtime(.32f);
-            yield return SceneManager.LoadSceneAsync("Puzzle1");
+            yield return SceneManager.LoadSceneAsync("GameScene");
             // Puzzle1Manager instantiates the level and its camera in Start.
             yield return null;
 #if UNITY_EDITOR

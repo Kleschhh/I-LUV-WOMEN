@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Main/Intro/IntroCutscene.unity
     guid: f1f73abb473a0db42b776d7d0492498d
   - enabled: 1
-    path: Assets/Main/Puzzle1/Puzzle1.unity
-    guid: 16e6405a08e80174dabb20e4a13f5281
+    path: Assets/Main/GameScene.unity
+    guid: b8645591be955f14eb0f1d361ada23ff
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
