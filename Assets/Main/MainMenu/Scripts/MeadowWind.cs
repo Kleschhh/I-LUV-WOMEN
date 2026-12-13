@@ -17,9 +17,12 @@ namespace Hackathon.Menu
         Plant[] plants;
 
         [SerializeField] Color nightTint = new Color(.55f, .45f, .235f);
+        [SerializeField] VillageNight menuLighting;
 
         void OnEnable()
         {
+            if (menuLighting) return;
+
             // Keep the shared daytime materials unchanged outside this scene.
             var tint = new MaterialPropertyBlock();
             tint.SetColor("_BaseColor", nightTint);
@@ -29,6 +32,8 @@ namespace Hackathon.Menu
 
         void Awake()
         {
+            if (menuLighting) menuLighting.TintPlants(this, nightTint);
+
             plants = new Plant[transform.childCount];
             for (int i = 0; i < plants.Length; i++)
             {

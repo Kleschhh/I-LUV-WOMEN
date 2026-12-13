@@ -6246,6 +6246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6235c5edbc4de1a4d9e16272d69c2564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MeadowWind
+  menuLighting: {fileID: 1646828782}
   degrees: 4
   speed: 1.8
   nightTint: {r: 0.55, g: 0.45, b: 0.235, a: 1}
@@ -6900,6 +6901,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6235c5edbc4de1a4d9e16272d69c2564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MeadowWind
+  menuLighting: {fileID: 1646828782}
   degrees: 7
   speed: 1.8
   nightTint: {r: 0.55, g: 0.45, b: 0.235, a: 1}
@@ -10914,6 +10916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6235c5edbc4de1a4d9e16272d69c2564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MeadowWind
+  menuLighting: {fileID: 1646828782}
   degrees: 2.3
   speed: 1.8
   nightTint: {r: 0.39, g: 0.35, b: 0.2, a: 1}
@@ -14018,6 +14021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6235c5edbc4de1a4d9e16272d69c2564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Menu.MeadowWind
+  menuLighting: {fileID: 1646828782}
   degrees: 2.5
   speed: 1.8
   nightTint: {r: 0.55, g: 0.45, b: 0.235, a: 1}
