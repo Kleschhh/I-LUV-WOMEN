@@ -17,6 +17,7 @@ namespace Hackathon.Menu
         [SerializeField, Range(0, 1)] float buttonVolume = .55f;
 
         Button opener;
+        NarrationDropdown voices;
         AudioSource music, buttons;
         bool startingStory;
 
@@ -32,6 +33,14 @@ namespace Hackathon.Menu
             buttons = gameObject.AddComponent<AudioSource>();
             buttons.volume = buttonVolume;
 
+            voices = NarrationDropdown.Create(levels.transform, firstLevel);
+            voices.SetValueWithoutNotify(NarrationSettings.Selected);
+            voices.onValueChanged.AddListener(index =>
+            {
+                NarrationSettings.Selected = index;
+                Click(selectSound);
+            });
+
             play.onClick.AddListener(() => Open(levels, play));
             credits.onClick.AddListener(() => Open(authors, credits));
             quit.onClick.AddListener(Quit);
@@ -43,7 +52,7 @@ namespace Hackathon.Menu
         {
             if (startingStory) return;
             startingStory = true;
-            firstLevel.interactable = back.interactable = false;
+            voices.interactable = firstLevel.interactable = back.interactable = false;
             Click(selectSound);
             IrisTransition.CloseToIntro();
         }
@@ -61,7 +70,8 @@ namespace Hackathon.Menu
 
         void Update()
         {
-            if (overlay.activeSelf && Keyboard.current?.escapeKey.wasPressedThisFrame == true) Close();
+            if (overlay.activeSelf && Keyboard.current?.escapeKey.wasPressedThisFrame == true &&
+                !voices.ConsumeEscape()) Close();
         }
 
         void Open(GameObject panel, Button source)

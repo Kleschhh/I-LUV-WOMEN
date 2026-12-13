@@ -4260,7 +4260,13 @@ MonoBehaviour:
   transition: {fileID: 10431350}
   voice: {fileID: 334032913}
   music: {fileID: 334032912}
-  narration:
+  womanNarration:
+  - {fileID: 8300000, guid: 844b4a07e1b643258eb2e09cfd33e367, type: 3}
+  - {fileID: 8300000, guid: 2d8d9e08a2094b50b8a705b9c90d4de8, type: 3}
+  - {fileID: 8300000, guid: 62ea7138ca1a4f1582bd4f7adb3c1619, type: 3}
+  - {fileID: 8300000, guid: 848cda3ee2f44ca7a8e3e72feaee3644, type: 3}
+  - {fileID: 8300000, guid: c4f4f8863fca4334b794f2332462a5c9, type: 3}
+  goblinNarration:
   - {fileID: 8300000, guid: ebe5433332a4408ab90a92db856fb324, type: 3}
   - {fileID: 8300000, guid: 96a8601248544a909748afcd6fe41791, type: 3}
   - {fileID: 8300000, guid: 3f062cb0586a4ce7973e13ca5f6b5efd, type: 3}
@@ -9019,8 +9025,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 778365158}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.42366564, y: 0.022289054, z: -0.010428791, w: 0.9054843}
-  m_LocalPosition: {x: -0.006, y: 1.434, z: -0.059}
+  m_LocalRotation: {x: 0.5299667, y: 0.022212368, z: -0.013888184, w: 0.84761375}
+  m_LocalPosition: {x: -0.009, y: 1.539, z: 0.067}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18560,8 +18566,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112992188}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4237848, y: -0.06757387, z: 0.03172412, w: 0.90268147}
-  m_LocalPosition: {x: 0.067, y: 1.49, z: -0.092}
+  m_LocalRotation: {x: 0.5539072, y: -0.029124793, z: 0.01939361, w: 0.8318428}
+  m_LocalPosition: {x: 0.02, y: 1.598, z: 0.079}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

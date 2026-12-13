@@ -3,6 +3,7 @@ using Hackathon.Menu;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace Hackathon.Intro
@@ -26,7 +27,13 @@ namespace Hackathon.Intro
         [SerializeField] Button skip;
         [SerializeField] IrisTransition transition;
         [SerializeField] AudioSource voice, music;
-        [SerializeField] AudioClip[] narration = new AudioClip[5];
+        [SerializeField, InspectorName("Девушка")] AudioClip[] womanNarration = new AudioClip[5];
+        [FormerlySerializedAs("narration")]
+        [SerializeField, InspectorName("Гоблин (Пучков)")] AudioClip[] goblinNarration = new AudioClip[5];
+
+        const float FinalPushSeconds = 1.38f;
+        const float PauseAfterLine = .25f;
+        AudioClip[] narration;
 
         static readonly string[] Lines =
         {
@@ -47,6 +54,10 @@ namespace Hackathon.Intro
 
         IEnumerator Start()
         {
+            narration = NarrationSettings.Selected == NarrationSettings.Goblin ? goblinNarration : womanNarration;
+            reading.seconds = LineDuration(0) + LineDuration(1);
+            pages.seconds = LineDuration(2);
+            closeUp.seconds = LineDuration(3) + FinalPushSeconds;
             subtitles.alpha = 0;
             Cut(wide);
             duration = wide.seconds;
@@ -57,6 +68,20 @@ namespace Hackathon.Intro
             if (music.clip) music.Play();
             expression = new MaterialPropertyBlock();
             ready = true;
+        }
+
+        AudioClip ClipFor(int index)
+        {
+            if (index < 0 || index >= Lines.Length) return null;
+            if (index < narration.Length && narration[index]) return narration[index];
+            var other = narration == womanNarration ? goblinNarration : womanNarration;
+            return index < other.Length ? other[index] : null;
+        }
+
+        float LineDuration(int index)
+        {
+            var clip = ClipFor(index);
+            return clip ? Mathf.Max(Seconds[index], clip.length + PauseAfterLine) : Seconds[index];
         }
 
         void Cut(Shot next)
@@ -87,13 +112,12 @@ namespace Hackathon.Intro
 
             elapsed += Time.unscaledDeltaTime;
             // Keep the music low through pauses between consecutive voice clips.
-            bool narrated = line >= 0 && line < Lines.Length && line < narration.Length && narration[line];
-            float target = narrated ? musicLevel * .6f : musicLevel;
+            float target = ClipFor(line) ? musicLevel * .6f : musicLevel;
             music.volume = Mathf.MoveTowards(music.volume, target, Time.unscaledDeltaTime * .6f);
             if (line == Lines.Length - 1)
             {
                 // A quick click on the preceding thought still leaves room for the push-in.
-                shotTime = Mathf.Lerp(finalStart, shot.seconds, Mathf.Clamp01(elapsed / 1.38f));
+                shotTime = Mathf.Lerp(finalStart, shot.seconds, Mathf.Clamp01(elapsed / FinalPushSeconds));
             }
             else if (line < Lines.Length) shotTime += Time.unscaledDeltaTime;
             Frame();
@@ -146,13 +170,9 @@ namespace Hackathon.Intro
             }
             caption.text = Lines[line];
             subtitles.alpha = 0;
-            duration = Seconds[line];
-            if (line < narration.Length && narration[line])
-            {
-                voice.clip = narration[line];
-                duration = Mathf.Max(duration, voice.clip.length + .25f);
-                voice.Play();
-            }
+            duration = LineDuration(line);
+            voice.clip = ClipFor(line);
+            if (voice.clip) voice.Play();
         }
 
         void Leave()
