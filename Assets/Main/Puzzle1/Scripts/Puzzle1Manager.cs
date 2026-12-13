@@ -1,3 +1,4 @@
+using Hackathon.Effects;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -13,6 +14,7 @@ namespace Puzzle1
         // Puzzle1Test still uses text labels instead of the sprite counter.
         [SerializeField] TMP_Text coinsText, movesText;
         GameObject currLevelObj;
+        ChapterAudio chapterAudio;
         public int currLevel;
         public static Puzzle1Manager @this;
         internal Canvas SceneCanvas => restartButton.GetComponentInParent<Canvas>(true);
@@ -22,6 +24,7 @@ namespace Puzzle1
         void Awake()
         {
             @this = this;
+            chapterAudio = gameObject.AddComponent<ChapterAudio>();
             // Scenes saved with the text-only HUD can lack the newer sprite HUD bindings.
             if (!movesPanel && !movesText)
                 movesPanel = restartButton.transform.parent.Find("Moves")?.gameObject;
@@ -64,6 +67,9 @@ namespace Puzzle1
                 Destroy(currLevelObj);
             }
             currLevelObj = Instantiate(levels[currLevel]);
+            var soundscape = currLevelObj.GetComponentInChildren<ForestSoundscape>();
+            if (soundscape) soundscape.Bind(chapterAudio);
+            else chapterAudio.Enter(null);
         }
         public void DisablePlayerLocal()
         {
