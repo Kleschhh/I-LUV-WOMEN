@@ -22,7 +22,7 @@ namespace Puzzle1
 
         void Start()
         {
-            tileMap = FindObjectOfType<TileMap>();
+            tileMap = GetComponentInParent<TileMap>();
 
             Vector3 p = tileMap.transform.InverseTransformPoint(
                 transform.position);

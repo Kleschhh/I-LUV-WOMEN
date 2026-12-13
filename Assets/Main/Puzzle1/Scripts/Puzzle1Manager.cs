@@ -15,6 +15,10 @@ namespace Puzzle1
         GameObject currLevelObj;
         public int currLevel;
         public static Puzzle1Manager @this;
+        internal Canvas DefaultHud => restartButton.GetComponentInParent<Canvas>(true);
+        internal bool HasWon => continueButton.activeSelf;
+        internal bool NeedsRetry => retryAfterLossButton.activeSelf;
+
         void Awake()
         {
             @this = this;
