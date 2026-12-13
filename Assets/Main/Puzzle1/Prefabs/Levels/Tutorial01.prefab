@@ -90088,7 +90088,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.Effects.ForestSoundscape
   player: {fileID: 1709744516311939265}
-  music: {fileID: 8300000, guid: 66cc36b4b19c83c4da38838f2900e504, type: 3}
+  music: {fileID: 8300000, guid: 43bf70e9352c4092b071a3d32a0577fa, type: 3}
   wind: {fileID: 8300000, guid: 8d22369579ba6d84b836e4dfb1691eeb, type: 3}
   pickup: {fileID: 8300000, guid: 42cf1c1cf336e2e449205892dcd14a6b, type: 3}
   calls:

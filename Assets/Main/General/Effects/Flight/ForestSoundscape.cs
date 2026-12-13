@@ -3,7 +3,7 @@ using Puzzle1;
 
 namespace Hackathon.Effects
 {
-    // Local to the level so retrying or leaving it also disposes the voices.
+    // The level schedules calls and owns short player sounds. ChapterAudio owns the sustained mix.
     [DisallowMultipleComponent]
     public sealed class ForestSoundscape : MonoBehaviour
     {
@@ -18,11 +18,12 @@ namespace Hackathon.Effects
         [Min(.05f)] public float stepInterval = .29f;
         public Vector2 birdsInterval = new Vector2(4.5f,10f);
 
-        AudioSource tune, breeze, birds, feet, leaves;
+        AudioSource feet, leaves;
+        ChapterAudio audioBed;
         readonly System.Random random = new System.Random();
         Vector3 lastPosition;
         int previousCoins, birdIndex = -1, stepIndex = -1;
-        float nextCall, stepTimer, fade;
+        float nextCall, stepTimer;
         bool started;
 
         AudioSource Voice()
@@ -36,31 +37,30 @@ namespace Hackathon.Effects
 
         void Awake()
         {
-            tune=Voice(); breeze=Voice(); birds=Voice(); feet=Voice(); leaves=Voice();
+            feet=Voice(); leaves=Voice();
         }
 
-        void Loop(AudioSource voice, AudioClip clip)
+        public void Bind(ChapterAudio bed)
         {
-            voice.loop=true;
-            voice.clip=clip;
-            voice.volume=0;
-            if(clip) voice.Play();
+            audioBed=bed;
+            bed.Enter(this);
+        }
+
+        void Start()
+        {
+            // Support standalone prefab previews without a puzzle manager.
+            if(!audioBed) Bind(gameObject.AddComponent<ChapterAudio>());
         }
 
         void OnEnable()
         {
-            Loop(tune,music);
-            Loop(breeze,wind);
             nextCall=Time.time+1.6f;
-            fade=stepTimer=0;
+            stepTimer=0;
             started=false;
         }
 
         void OnDisable()
         {
-            if(tune) tune.Stop();
-            if(breeze) breeze.Stop();
-            if(birds) birds.Stop();
             if(feet) feet.Stop();
             if(leaves) leaves.Stop();
         }
@@ -77,11 +77,9 @@ namespace Hackathon.Effects
 
         void LateUpdate()
         {
-            fade=Mathf.Min(1,fade+Time.unscaledDeltaTime*1.35f);
-            tune.volume=musicVolume*fade;
-            breeze.volume=windVolume*fade;
             if(Time.time>=nextCall)
             {
+                var birds=audioBed.Birds;
                 birds.panStereo=Range(-.55f,.55f);
                 Variant(birds,calls,ref birdIndex,birdVolume*Range(.66f,1));
                 nextCall=Time.time+Range(birdsInterval.x,birdsInterval.y);
