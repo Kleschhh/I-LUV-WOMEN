@@ -20,6 +20,7 @@ namespace Puzzle1
         bool moving;
         TileMap tileMap;
         SquirrelEncounter encounter;
+        RabbitChase chase;
         [HideInInspector] public Vector2Int playerPos;
         public static event System.Action<int> MovesChanged;
         public static event System.Action<int> CoinsChanged;
@@ -49,6 +50,7 @@ namespace Puzzle1
         {
             tileMap = GetComponent<TileMap>();
             encounter = GetComponent<SquirrelEncounter>();
+            chase = GetComponent<RabbitChase>();
             Coins = 0;
             Moves = startMoves;
             playerPos = startPos;
@@ -65,7 +67,7 @@ namespace Puzzle1
 
         public IEnumerator MovePlayer(Vector2Int direction)
         {
-            if (moving || direction == Vector2Int.zero)
+            if (moving || direction == Vector2Int.zero || (chase && !chase.Ready))
                 yield break;
 
             facing = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.y));
@@ -75,7 +77,8 @@ namespace Puzzle1
                 yield break;
             }
 
-            TurnManager.@this?.PlayerTurnStartedMoving();
+            if (chase) chase.BeginSlide();
+            else TurnManager.@this?.PlayerTurnStartedMoving();
             moving = true;
             if (animator) animator.CrossFadeInFixedTime(Run, .08f, 0, 0f);
             do
@@ -88,6 +91,7 @@ namespace Puzzle1
                     yield return null;
                 }
 
+                if (chase && chase.Visit(playerPos)) break;
                 if (encounter && encounter.StopsAt(playerPos)) break;
                 TileType tile = tileMap.map[playerPos.x, playerPos.y];
                 if ((tile & TileType.collectable) != 0)
@@ -107,6 +111,11 @@ namespace Puzzle1
                 animator.CrossFadeInFixedTime(Idle, .16f, 0, 0f);
 
             Moves--;
+            if (chase)
+            {
+                yield return chase.EndSlide();
+                yield break;
+            }
 
             if (encounter)
             {

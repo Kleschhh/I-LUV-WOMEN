@@ -526,6 +526,10 @@ MonoBehaviour:
   - {fileID: 1201126715831317890, guid: be917880a6d78914b8b78cc443c8d1b1, type: 3}
   - {fileID: 2746993820566086902, guid: 9772b8d7bdbb9d74c8377c9f6a1f746d, type: 3}
   - {fileID: 7774390116581525751, guid: a794a6d461a4bcd4ba0d38f67d5ffdf7, type: 3}
+  - {fileID: 7958808028828273851, guid: 89c5661382c3cef4c8ef4a33d05e8f04, type: 3}
+  - {fileID: 7953276860966496311, guid: 5a2ab43506f7b0e4fa2137f09ddd17b1, type: 3}
+  - {fileID: 8405854796444344801, guid: bda08b199e236fb4ca2125ce14b5de24, type: 3}
+  - {fileID: 7774390116581525751, guid: 93a29bbfbe70c1d409f3c2765815077b, type: 3}
   movesPanel: {fileID: 0}
   restartButton: {fileID: 956796566}
   continueButton: {fileID: 77088522}
