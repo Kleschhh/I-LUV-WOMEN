@@ -7,7 +7,7 @@ namespace Puzzle1
         public void Collect()
         {
             TilePlayer.Coins++;
-            BnuyController controller = FindObjectOfType<BnuyController>();
+            BnuyController controller = FindAnyObjectByType<BnuyController>();
 
             if (controller != null)
                 controller.RabbitCaughtByPlayer(transform);

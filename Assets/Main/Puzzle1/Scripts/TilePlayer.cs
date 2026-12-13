@@ -19,6 +19,7 @@ namespace Puzzle1
         Quaternion facing;
         bool moving;
         TileMap tileMap;
+        SquirrelEncounter encounter;
         [HideInInspector] public Vector2Int playerPos;
         public static event System.Action<int> MovesChanged;
         public static event System.Action<int> CoinsChanged;
@@ -47,6 +48,7 @@ namespace Puzzle1
         private void Start()
         {
             tileMap = GetComponent<TileMap>();
+            encounter = GetComponent<SquirrelEncounter>();
             Coins = 0;
             Moves = startMoves;
             playerPos = startPos;
@@ -86,6 +88,7 @@ namespace Puzzle1
                     yield return null;
                 }
 
+                if (encounter && encounter.StopsAt(playerPos)) break;
                 TileType tile = tileMap.map[playerPos.x, playerPos.y];
                 if ((tile & TileType.collectable) != 0)
                     tileMap.CollectCoin(playerPos.x, playerPos.y);
@@ -104,6 +107,12 @@ namespace Puzzle1
                 animator.CrossFadeInFixedTime(Idle, .16f, 0, 0f);
 
             Moves--;
+
+            if (encounter)
+            {
+                encounter.EndSlide(playerPos);
+                yield break;
+            }
 
             if (Coins >= targetCoins &&
                 (tileMap.map[playerPos.x, playerPos.y] & TileType.finish) != 0)

@@ -520,13 +520,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzle1.Puzzle1Manager
   levels:
+  - {fileID: 3870001546383514274, guid: b148ac1bfb0a37e4da17bd0d70e56aab, type: 3}
+  - {fileID: 9205234947180213308, guid: 07771fc34df1fd644bf42f42336c1b75, type: 3}
   - {fileID: 6391490477519026804, guid: 7269db77752d3784591ee370f11af276, type: 3}
+  - {fileID: 1201126715831317890, guid: be917880a6d78914b8b78cc443c8d1b1, type: 3}
+  - {fileID: 2746993820566086902, guid: 9772b8d7bdbb9d74c8377c9f6a1f746d, type: 3}
   - {fileID: 7774390116581525751, guid: a794a6d461a4bcd4ba0d38f67d5ffdf7, type: 3}
-  - {fileID: 7774390116581525751, guid: 93a29bbfbe70c1d409f3c2765815077b, type: 3}
-  movesPanel: {fileID: 630423741}
+  movesPanel: {fileID: 0}
   restartButton: {fileID: 956796566}
   continueButton: {fileID: 77088522}
-  retryAfterLossButton: {fileID: 588624017}
+  retryAfterLossButton: {fileID: 0}
+  coinsText: {fileID: 0}
+  movesText: {fileID: 0}
   currLevel: 0
 --- !u!4 &617423326
 Transform:
@@ -999,7 +1004,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c21813630c94cab9ad7ec23b64719c1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzle1.MovesCounter
   digits:
   - {fileID: 21300000, guid: a49c9438ccff46b890219c5587ff6fa5, type: 3}

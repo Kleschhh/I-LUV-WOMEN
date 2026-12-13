@@ -3,71 +3,52 @@ using UnityEngine.UI;
 
 namespace Puzzle1
 {
-    // Lives on the forest prefab only. The existing controls own progression and retry logic.
+    // The manager owns the current level and the scene controls, including retry.
     public sealed class ForestInterface : MonoBehaviour
     {
         public Text moves, title, caption, actionLabel;
         public Button restart, action;
         public GameObject counter, dialog;
-        GameObject original;
-        Button replay, advance, retry;
-        int previous = -1;
+        Puzzle1Manager manager;
+        Canvas original;
+        bool originalEnabled;
         int state = -1;
 
         void Start()
         {
-            if (!TilePlayer.movesText || !Puzzle1Manager.@this) return;
-            var canvas = TilePlayer.movesText.GetComponentInParent<Canvas>(true);
-            if (!canvas) return;
-            original = canvas.gameObject;
-            replay = original.transform.Find("Restart")?.GetComponent<Button>();
-            advance = original.transform.Find("Continue")?.GetComponent<Button>();
-            retry = original.transform.Find("RetryMenu/Restart (1)")?.GetComponent<Button>();
-            if (!replay || !advance || !retry)
-            {
-                Debug.LogWarning("Cannot bind forest controls. Keeping the original puzzle HUD.", this);
-                original = null;
-                gameObject.SetActive(false);
-                return;
-            }
-            restart.onClick.AddListener(Restart);
-            action.onClick.AddListener(Proceed);
-            original.SetActive(false);
+            manager = Puzzle1Manager.@this;
+            if (!manager || !manager.SceneCanvas) return;
+            original = manager.SceneCanvas;
+            originalEnabled = original.enabled;
+            original.enabled = false;
             GetComponent<Canvas>().enabled = true;
+            restart.onClick.AddListener(manager.StartLevel);
+            action.onClick.AddListener(manager.StartLevel);
             LateUpdate();
         }
 
         void OnEnable()
         {
-            if (original) original.SetActive(false);
+            TilePlayer.MovesChanged += ShowMoves;
+            ShowMoves(TilePlayer.Moves);
+            if (original) original.enabled = false;
         }
 
         void OnDisable()
         {
-            if (original && original.scene.isLoaded) original.SetActive(true);
+            TilePlayer.MovesChanged -= ShowMoves;
+            if (original) original.enabled = originalEnabled;
         }
 
-        void Restart()
+        void ShowMoves(int remaining)
         {
-            if (state == 0 && replay) replay.onClick.Invoke();
-        }
-
-        void Proceed()
-        {
-            if (state == 1 && advance) advance.onClick.Invoke();
-            else if (state == 2 && retry) retry.onClick.Invoke();
+            moves.text = "Ходов осталось:  " + remaining;
         }
 
         void LateUpdate()
         {
-            if (!original) return;
-            if (previous != TilePlayer.Moves)
-            {
-                previous = TilePlayer.Moves;
-                moves.text = "Ходов осталось:  " + previous;
-            }
-            int next = advance.gameObject.activeSelf ? 1 :
-                retry.transform.parent.gameObject.activeSelf ? 2 : 0;
+            if (!original || !manager) return;
+            int next = manager.ShowingContinue ? 1 : manager.ShowingRetry ? 2 : 0;
             if (next == state) return;
             state = next;
             counter.SetActive(state == 0);

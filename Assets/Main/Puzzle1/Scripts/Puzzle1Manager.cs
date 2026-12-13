@@ -15,9 +15,18 @@ namespace Puzzle1
         GameObject currLevelObj;
         public int currLevel;
         public static Puzzle1Manager @this;
+        internal Canvas SceneCanvas => restartButton.GetComponentInParent<Canvas>(true);
+        internal bool ShowingContinue => continueButton.activeSelf;
+        internal bool ShowingRetry => retryAfterLossButton.activeSelf;
+
         void Awake()
         {
             @this = this;
+            // Scenes saved with the text-only HUD can lack the newer sprite HUD bindings.
+            if (!movesPanel && !movesText)
+                movesPanel = restartButton.transform.parent.Find("Moves")?.gameObject;
+            if (!retryAfterLossButton)
+                retryAfterLossButton = restartButton.transform.parent.Find("Retry after loss")?.gameObject;
             // A level placed for editing has its own camera and reads the same input.
             // Only the instance created by StartLevel should run in this scene.
             foreach (var root in gameObject.scene.GetRootGameObjects())
