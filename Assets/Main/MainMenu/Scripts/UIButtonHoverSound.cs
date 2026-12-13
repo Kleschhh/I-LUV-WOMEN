@@ -18,7 +18,7 @@ namespace Hackathon.Menu
             button = GetComponent<Button>();
             // RequireComponent does not repair previously saved instances.
             if (!TryGetComponent(out audioSource))
-                audioSource = gameObject.AddComponent<AudioSource>();
+                audioSource = GameSettings.CreateSource(gameObject);
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
         }

@@ -53,6 +53,7 @@ namespace Puzzle1
         void ShowMoves(int moves) => movesText.text = $"Ходов осталось: {moves}";
         void Start()
         {
+            Hackathon.GameSettings.ApplyAudio();
             StartLevel();
         }
         public void StartLevel()

@@ -14,10 +14,9 @@ namespace Hackathon.Effects
         float startWind, targetWind, startBirds, elapsed;
         bool switching;
 
-        AudioSource Voice(bool loop)
+        AudioSource Voice(bool loop, bool isMusic = false)
         {
-            var a = gameObject.AddComponent<AudioSource>();
-            a.playOnAwake = false;
+            var a = GameSettings.CreateSource(gameObject, isMusic);
             a.loop = loop;
             a.volume = 0;
             a.spatialBlend = 0;
@@ -50,7 +49,7 @@ namespace Hackathon.Effects
 
             if (clip && !keep)
             {
-                keep = Voice(true);
+                keep = Voice(true, isMusic: true);
                 keep.clip = clip;
                 themes.Add(keep);
                 keep.Play();

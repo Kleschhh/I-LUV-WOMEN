@@ -57,6 +57,7 @@ namespace Puzzle1
 
         void Update()
         {
+            if (PauseMenuController.BlocksInput) return;
             UpdatePreview();
 
             if (!CanPlace())

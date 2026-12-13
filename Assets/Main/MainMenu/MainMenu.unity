@@ -7025,7 +7025,6 @@ MonoBehaviour:
   confirmSound: {fileID: 8300000, guid: 3416e0fb63443314f98ff421a021dc9b, type: 3}
   selectSound: {fileID: 8300000, guid: da5d017c7d8f4444b8127d112d376288, type: 3}
   backSound: {fileID: 8300000, guid: 2b56e4d329923334490af6004ac9cb8b, type: 3}
-  musicVolume: 0.52
   buttonVolume: 0.55
 --- !u!114 &903907331
 MonoBehaviour:
@@ -7818,7 +7817,7 @@ AudioSource:
   m_GameObject: {fileID: 1048892598}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300006, guid: b94819bd936d4122be78ad11adba88be, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -9536,7 +9535,7 @@ AudioSource:
   m_GameObject: {fileID: 1260405613}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300006, guid: b94819bd936d4122be78ad11adba88be, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -12772,7 +12771,7 @@ AudioSource:
   m_GameObject: {fileID: 1647437885}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300006, guid: b94819bd936d4122be78ad11adba88be, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

@@ -1,5 +1,4 @@
 using System.Collections;
-using Hackathon.Menu;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -54,6 +53,7 @@ namespace Hackathon.Intro
 
         IEnumerator Start()
         {
+            GameSettings.ApplyAudio();
             narration = NarrationSettings.Selected == NarrationSettings.Goblin ? goblinNarration : womanNarration;
             reading.seconds = LineDuration(0) + LineDuration(1);
             pages.seconds = LineDuration(2);
@@ -63,7 +63,7 @@ namespace Hackathon.Intro
             duration = wide.seconds;
             yield return transition.RevealIntro();
             skip.onClick.AddListener(Leave);
-            musicLevel = MusicVolumeControl.SavedVolume * .55f;
+            musicLevel = .55f;
             music.volume = musicLevel;
             if (music.clip) music.Play();
             expression = new MaterialPropertyBlock();

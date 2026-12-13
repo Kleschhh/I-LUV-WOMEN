@@ -59,11 +59,9 @@ namespace Puzzle1
             boardAngle=arenaCamera.transform.localRotation;
             boardFov=arenaCamera.fieldOfView;
             Frame(0);
-            sound=gameObject.AddComponent<AudioSource>();
-            sound.playOnAwake=false;
+            sound=Hackathon.GameSettings.CreateSource(gameObject);
             sound.spatialBlend=0;
-            voice=gameObject.AddComponent<AudioSource>();
-            voice.playOnAwake=false;
+            voice=Hackathon.GameSettings.CreateSource(gameObject);
             voice.spatialBlend=0;
             leafSize=fern.localScale;
             leafRest=fern.localRotation;
@@ -90,7 +88,7 @@ namespace Puzzle1
 
         void Update()
         {
-            if(State!=Phase.Waiting) return;
+            if(PauseMenuController.BlocksInput || State!=Phase.Waiting) return;
             var k=Keyboard.current;
             if(k!=null && (k.wKey.wasPressedThisFrame||k.aKey.wasPressedThisFrame||
                 k.sKey.wasPressedThisFrame||k.dKey.wasPressedThisFrame)) Begin();

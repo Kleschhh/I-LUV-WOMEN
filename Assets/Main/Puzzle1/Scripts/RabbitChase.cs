@@ -34,8 +34,7 @@ namespace Puzzle1
         IEnumerator Start()
         {
             map=GetComponent<TileMap>();
-            sounds=gameObject.AddComponent<AudioSource>();
-            sounds.playOnAwake=false;
+            sounds=Hackathon.GameSettings.CreateSource(gameObject);
             Puzzle1Manager.DisablePlayer();
             foreach(var o in new[]{carrot,preview,raspberry,cursor,selection}) o.gameObject.SetActive(false);
             for(int i=0;i<actors.Length;i++) actors[i].transform.localPosition=Pos(rules.rabbits[i]);
@@ -101,7 +100,7 @@ namespace Puzzle1
 
         void Update()
         {
-            if(!Ready||TilePlayer.locked||Mouse.current==null) return;
+            if(PauseMenuController.BlocksInput || !Ready||TilePlayer.locked||Mouse.current==null) return;
             var mouse=Mouse.current;
             Vector2 point=mouse.position.ReadValue();
             var cell=PointToCell(point);

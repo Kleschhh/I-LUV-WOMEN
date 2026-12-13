@@ -24,8 +24,8 @@ public class ShellGame : MonoBehaviour
     }
     IEnumerator StartGame()
     {
-        var keyboard = Keyboard.current;
-        yield return new WaitUntil(() => keyboard.anyKey.isPressed);
+        yield return new WaitUntil(() => !PauseMenuController.BlocksInput &&
+            Keyboard.current?.anyKey.isPressed == true && !Keyboard.current.escapeKey.isPressed);
         infoMenu.SetActive(false);
         StartCoroutine(GameStage());
     }

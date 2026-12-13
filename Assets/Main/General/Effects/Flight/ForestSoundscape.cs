@@ -28,8 +28,7 @@ namespace Hackathon.Effects
 
         AudioSource Voice()
         {
-            var a=gameObject.AddComponent<AudioSource>();
-            a.playOnAwake=false;
+            var a=GameSettings.CreateSource(gameObject);
             a.spatialBlend=0;
             a.dopplerLevel=0;
             return a;

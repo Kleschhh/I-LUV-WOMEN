@@ -151,7 +151,7 @@ namespace Puzzle1
 
         private void Update()
         {
-            if (moving || Moves <= 0 || locked)
+            if (PauseMenuController.BlocksInput || moving || Moves <= 0 || locked)
                 return;
 
             var keyboard = Keyboard.current;

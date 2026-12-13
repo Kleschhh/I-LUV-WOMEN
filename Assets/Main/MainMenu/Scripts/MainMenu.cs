@@ -13,7 +13,6 @@ namespace Hackathon.Menu
         [Header("Menu audio")]
         [SerializeField] MusicVolumeControl musicControl;
         [SerializeField] AudioClip theme, confirmSound, selectSound, backSound;
-        [SerializeField, Range(0, 1)] float musicVolume = .52f;
         [SerializeField, Range(0, 1)] float buttonVolume = .55f;
 
         Button opener;
@@ -26,11 +25,11 @@ namespace Hackathon.Menu
             foreach (var preview in levels.GetComponentsInChildren<RawImage>(true))
                 preview.enabled = preview.texture != null;
 
-            music = gameObject.AddComponent<AudioSource>();
+            music = GameSettings.CreateSource(gameObject, isMusic: true);
             music.clip = theme;
             music.loop = true;
-            musicControl.Initialize(music, musicVolume);
-            buttons = gameObject.AddComponent<AudioSource>();
+            musicControl.Initialize();
+            buttons = GameSettings.CreateSource(gameObject);
             buttons.volume = buttonVolume;
 
             voices = NarrationDropdown.Create(levels.transform, firstLevel);
@@ -59,6 +58,7 @@ namespace Hackathon.Menu
 
         void Start()
         {
+            GameSettings.ApplyAudio();
             play.Select();
             if (theme) music.Play();
         }
