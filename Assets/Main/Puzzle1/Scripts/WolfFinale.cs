@@ -92,6 +92,7 @@ namespace Puzzle1
             voice.Stop(); if(i>=0){voice.clip=lines[i];voice.Play();}caption.text=text;subtitles.alpha=0;
         }
         public IEnumerator Begin(Transform beast){
+            Puzzle1Manager.@this.BeginCutscene();
             GetComponent<WolfChapter>().arrow.gameObject.SetActive(false);
             var hud=reach.hud;foreach(var image in hud.GetComponentsInChildren<RawImage>())if(image.transform.parent==hud.transform)image.enabled=false;hud.counter.SetActive(false);hud.restart.gameObject.SetActive(false);
             voice=Hackathon.GameSettings.CreateSource(gameObject);

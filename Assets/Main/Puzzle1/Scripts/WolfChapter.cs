@@ -136,7 +136,6 @@ namespace Puzzle1
                     pc.playerPos=next;
                     TileType tile=grid.map[next.x,next.y];
                     if((tile&TileType.collectable)!=0){
-                        if(grid.tileObjects[next.x,next.y].GetComponent<Berry>())Play(wisp);
                         grid.CollectCoin(next.x,next.y);
                     }
                     if((tile&TileType.water)!=0&&!reach.Cross(next)){

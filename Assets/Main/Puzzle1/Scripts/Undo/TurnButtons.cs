@@ -9,6 +9,7 @@ namespace Puzzle1
     public sealed class TurnButtons : MonoBehaviour
     {
         Button restart, undo;
+        TurnKeycap restartKey, undoKey;
         Material gray;
         Puzzle1Manager manager;
 
@@ -52,6 +53,10 @@ namespace Puzzle1
             gray = new Material(art.grayscale);
             Style(restart, art.restart, art.hover);
             Style(undo, art.undo, art.hover);
+            var hud = button.GetComponentInParent<ForestInterface>();
+            var font = hud && hud.moves ? hud.moves.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            restartKey = TurnKeycap.Attach(restart, "R", font);
+            undoKey = TurnKeycap.Attach(undo, "Q", font);
             Refresh();
         }
 
@@ -89,7 +94,9 @@ namespace Puzzle1
         {
             if (RectTransformUtility.RectangleContainsScreenPoint((RectTransform)button.transform, point)) return true;
             return button.TryGetComponent<TurnButtons>(out var pair) && pair.undo &&
-                RectTransformUtility.RectangleContainsScreenPoint((RectTransform)pair.undo.transform, point);
+                (RectTransformUtility.RectangleContainsScreenPoint((RectTransform)pair.undo.transform, point) ||
+                 RectTransformUtility.RectangleContainsScreenPoint(pair.restartKey.rectTransform, point) ||
+                 RectTransformUtility.RectangleContainsScreenPoint(pair.undoKey.rectTransform, point));
         }
 
         void OnEnable()
@@ -115,6 +122,8 @@ namespace Puzzle1
             restart.interactable = !Puzzle1Manager.Rewinding && !PauseMenuController.BlocksInput;
             bool available = manager.CanUndo;
             undo.interactable = available;
+            restartKey.SetAvailable(restart.interactable);
+            undoKey.SetAvailable(available);
             undo.image.material = available ? null : gray;
         }
     }

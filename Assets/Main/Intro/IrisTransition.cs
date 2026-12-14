@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Hackathon.Intro
 {
-    // Both the level selector and the cutscene use this full-screen overlay.
+    // Shared by the level selector, intro and in-scene level changes.
     [RequireComponent(typeof(Canvas))]
     public sealed class IrisTransition : MonoBehaviour
     {
@@ -13,6 +13,8 @@ namespace Hackathon.Intro
         [SerializeField] Image curtain;
         Material iris;
         bool loading;
+        static IrisTransition enteringGame;
+        public static bool EnteringGame => enteringGame != null;
 
         void Awake()
         {
@@ -47,17 +49,38 @@ namespace Hackathon.Intro
             curtain.enabled = false;
         }
 
-        public static void CloseFromMenu(bool playIntro)
+        static IrisTransition CreateOverlay()
         {
             var prefab = Resources.Load<GameObject>("Iris");
             if (!prefab || !prefab.TryGetComponent(out IrisTransition template) || !template.curtain)
             {
                 Debug.LogWarning("Resources/Iris is missing or incomplete. Loading without the iris.");
+                return null;
+            }
+            return Instantiate(template);
+        }
+
+        public static void ChangeLevel(System.Action swap)
+        {
+            if (EnteringGame) return;
+            var overlay = CreateOverlay();
+            if (!overlay)
+            {
+                swap();
+                return;
+            }
+            enteringGame = overlay;
+            overlay.StartCoroutine(overlay.Transition(swap));
+        }
+
+        public static void CloseFromMenu(bool playIntro)
+        {
+            var overlay = CreateOverlay();
+            if (!overlay)
+            {
                 SceneManager.LoadSceneAsync(playIntro ? "IntroCutscene" : "GameScene");
                 return;
             }
-
-            var overlay = Instantiate(template);
             overlay.ShowCurtain(1f);
             overlay.StartCoroutine(overlay.LeaveMenu(playIntro));
         }
@@ -96,7 +119,7 @@ namespace Hackathon.Intro
             curtain.enabled = true;
         }
 
-        IEnumerator Transition()
+        IEnumerator Transition(System.Action swap = null)
         {
             for (float t = 0; t < .14f; t += Mathf.Min(.05f, Time.unscaledDeltaTime))
             {
@@ -105,13 +128,26 @@ namespace Hackathon.Intro
             }
             curtain.color = Color.black;
             yield return new WaitForSecondsRealtime(.32f);
-            yield return LoadGame();
+            if (swap == null)
+            {
+                yield return LoadGame();
+                yield break;
+            }
+            // Keep GameScene, its audio and the campaign manager alive.
+            swap();
+            yield return RevealGame();
         }
 
         IEnumerator LoadGame()
         {
+            enteringGame = this;
             yield return SceneManager.LoadSceneAsync("GameScene");
-            // Puzzle1Manager instantiates the level and its camera in Start.
+            yield return RevealGame();
+        }
+
+        IEnumerator RevealGame()
+        {
+            // Let the new level and camera run Start under the curtain.
             yield return null;
 #if UNITY_EDITOR
             yield return WaitForShaders();
@@ -132,6 +168,7 @@ namespace Hackathon.Intro
 
         void OnDestroy()
         {
+            if (enteringGame == this) enteringGame = null;
             if (iris) Destroy(iris);
         }
     }

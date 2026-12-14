@@ -1,3 +1,4 @@
+using Hackathon.Intro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -19,7 +20,8 @@ namespace Puzzle1
         static int resumeFrame = -1;
 
         // A click that closes the overlay must not also plant a carrot on the board.
-        public static bool BlocksInput => Puzzle1Manager.Rewinding || Time.timeScale == 0f || Time.frameCount == resumeFrame;
+        static bool Busy => Puzzle1Manager.Rewinding || IrisTransition.EnteringGame;
+        public static bool BlocksInput => Busy || Time.timeScale == 0f || Time.frameCount == resumeFrame;
 
         void Awake()
         {
@@ -32,11 +34,12 @@ namespace Puzzle1
 
         void Update()
         {
-            if (leaving || Puzzle1Manager.Rewinding || Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+            if (leaving || Busy || Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
             if (!overlay.activeSelf)
             {
                 previousSelection = EventSystem.current.currentSelectedGameObject;
                 Time.timeScale = 0f;
+                Puzzle1Manager.@this?.RefreshPointer();
                 overlay.SetActive(true);
                 ShowPause();
             }
@@ -63,6 +66,7 @@ namespace Puzzle1
             overlay.SetActive(false);
             Time.timeScale = 1f;
             resumeFrame = Time.frameCount;
+            Puzzle1Manager.@this?.RefreshPointer();
             EventSystem.current.SetSelectedGameObject(
                 previousSelection && previousSelection.activeInHierarchy ? previousSelection : null);
         }

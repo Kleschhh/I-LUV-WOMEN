@@ -8,7 +8,7 @@ namespace Hackathon.Menu
     {
         [SerializeField] Text number;
         [SerializeField] RawImage preview;
-        [SerializeField] GameObject padlock, ornament, captionShade;
+        [SerializeField] GameObject padlock, ornament, captionShade, bossRibbon;
 
         public Button Button => GetComponent<Button>();
 
@@ -20,6 +20,8 @@ namespace Hackathon.Menu
             number.text = (index + 1).ToString();
             number.color = open ? new Color(1f, .917f, .73f) : new Color(.65f, .73f, .73f);
             padlock.SetActive(!open);
+            var prefab = catalog.Prefab(index);
+            bossRibbon.SetActive(prefab && prefab.name.EndsWith("_Boss", System.StringComparison.OrdinalIgnoreCase));
             ornament.SetActive(open && !texture);
             captionShade.SetActive(texture != null);
             preview.enabled = texture != null;

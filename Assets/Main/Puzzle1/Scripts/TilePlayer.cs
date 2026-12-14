@@ -9,6 +9,7 @@ namespace Puzzle1
         [HideInInspector] public int targetCoins, startMoves;
         [HideInInspector] public Vector2Int startPos;
         [SerializeField] Transform player;
+        internal Transform Hero => player;
         [SerializeField, Min(.01f)] float speed;
         [SerializeField] float floorHeight = -.5f;
         [SerializeField] float finishPlatformOffset;
