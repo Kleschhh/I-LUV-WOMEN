@@ -1273,6 +1273,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1578981934474896536, guid: 2e1c38452ebfaaa4aa3a77159fd8e634, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1578981934474896536, guid: 2e1c38452ebfaaa4aa3a77159fd8e634, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 542.91
+      objectReference: {fileID: 0}
     - target: {fileID: 6118908999216981023, guid: 2e1c38452ebfaaa4aa3a77159fd8e634, type: 3}
       propertyPath: m_Name
       value: Pause Menu
