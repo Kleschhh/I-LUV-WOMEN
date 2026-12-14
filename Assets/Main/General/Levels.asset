@@ -14,42 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hackathon.LevelCatalog
   levels:
   - prefab: {fileID: 3870001546383514274, guid: b148ac1bfb0a37e4da17bd0d70e56aab, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: e4556588f355e5c4687b7616ff9d3c3e, type: 3}
   - prefab: {fileID: 9205234947180213308, guid: 07771fc34df1fd644bf42f42336c1b75, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: d3f0de86626f60e4ba7e7dbb2d2c01eb, type: 3}
   - prefab: {fileID: 6391490477519026804, guid: 7269db77752d3784591ee370f11af276, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: e9d8f57f3e533f34dbdcb82d7087e46e, type: 3}
   - prefab: {fileID: 1201126715831317890, guid: be917880a6d78914b8b78cc443c8d1b1, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 4fad057abce432c41b2cc9c45d6d00b3, type: 3}
   - prefab: {fileID: 2746993820566086902, guid: 9772b8d7bdbb9d74c8377c9f6a1f746d, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: e5fa4aff9fc52b34b8a70831d1732c02, type: 3}
   - prefab: {fileID: 7774390116581525751, guid: a794a6d461a4bcd4ba0d38f67d5ffdf7, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: cf32c1b988f627343b9a52d488e163e8, type: 3}
   - prefab: {fileID: 7958808028828273851, guid: 89c5661382c3cef4c8ef4a33d05e8f04, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 5e8856ce22ad2ed40bc6b6365c2db342, type: 3}
   - prefab: {fileID: 7953276860966496311, guid: 5a2ab43506f7b0e4fa2137f09ddd17b1, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: fd0aa26580e937e44b762bb4700a5a9e, type: 3}
   - prefab: {fileID: 8405854796444344801, guid: bda08b199e236fb4ca2125ce14b5de24, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 4831e63bb32d52d45be564d9b5fe24e7, type: 3}
   - prefab: {fileID: 7774390116581525751, guid: 93a29bbfbe70c1d409f3c2765815077b, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 3a7217399350db64ca09a19bb8a26cfe, type: 3}
   - prefab: {fileID: 582408225493422531, guid: b6d75055d234edb40b8f1775ac8858b7, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 9ce323cde8f5daa449299be79bb523bc, type: 3}
   - prefab: {fileID: 6376352123575690895, guid: 4d02bc7ae8112a74785472e403648ff4, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 79bdbc1bb75b72b44bafb84e722a61e6, type: 3}
   - prefab: {fileID: 2481008829725915686, guid: 7d11dbb207381d041888a9ad1cd07f95, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: bbd3f4eafce065b4c803cfc8e350dcd3, type: 3}
   - prefab: {fileID: 1886568242389829357, guid: 6a2a4f1382d846a4f9a87c964a2bcffa, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 3ccdf729d2a238f46aa87bf1ed483ed2, type: 3}
   - prefab: {fileID: 5848085462570900145, guid: a3d2579adf1e01546b0d202d8c53838d, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 6d91a3a3dce0d314d877fce7e9f630ff, type: 3}
   - prefab: {fileID: 7542805545109180320, guid: 19edcef356446f74b87af0f1fedfe13f, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 2287f97d196281848a5da0f516983af6, type: 3}
   - prefab: {fileID: 9203540535623145493, guid: ab8b175cddb9c224f9ba25221317e920, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 83084ff209d6f344f84b849cc870ba86, type: 3}
   - prefab: {fileID: 2524433717397711784, guid: 9ff173dbe387d0043a3de9ccc73ce7fe, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 3bc4891cb15a2534d828b4db1fe0e4f2, type: 3}
   - prefab: {fileID: 8424727978081343525, guid: c623646fb9d9ada47856e7b9dbbccbb6, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 364d03f31627d2e4faf9089571fd94f7, type: 3}
   - prefab: {fileID: 8001022323033615902, guid: b2bcb5280c02e574ea0272e3ec4ca82b, type: 3}
-    screenshot: {fileID: 0}
+    screenshot: {fileID: 2800000, guid: 7db24314f39eb8a4f92ccc23a1c54730, type: 3}

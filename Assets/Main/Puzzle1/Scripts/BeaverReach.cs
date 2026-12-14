@@ -355,6 +355,7 @@ namespace Puzzle1
             }
         }
         IEnumerator Ending(){
+            Puzzle1Manager.@this.BeginCutscene();
             finale=true;Puzzle1Manager.DisablePlayer();
             hint.transform.parent.gameObject.SetActive(false);hud.counter.SetActive(false);hud.restart.gameObject.SetActive(false);Play(alarm);
             var origin=king.localPosition;

@@ -28,6 +28,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Main/GameScene.unity
     m_guid: b8645591be955f14eb0f1d361ada23ff
+  - m_enabled: 1
+    m_path: Assets/Main/Intro/IntroCutscene.unity
+    m_guid: f1f73abb473a0db42b776d7d0492498d
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

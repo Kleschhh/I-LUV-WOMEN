@@ -1,10 +1,12 @@
 using Hackathon;
 using Hackathon.Effects;
+using Hackathon.Intro;
 using TMPro;
 using System.Collections;
 using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 namespace Puzzle1
 {
@@ -21,6 +23,31 @@ namespace Puzzle1
         [SerializeField] TMP_Text coinsText, movesText;
         GameObject currLevelObj;
         bool completed;
+        bool usesPointer, inCutscene;
+
+        static void SetPointer(bool show)
+        {
+            Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = show;
+        }
+
+        internal void RefreshPointer()
+        {
+            if (!isActiveAndEnabled) return;
+            SetPointer(!currLevelObj || usesPointer || inCutscene || completed ||
+                       ShowingRetry || Time.timeScale == 0f);
+        }
+
+        internal void BeginCutscene()
+        {
+            inCutscene = true;
+            RefreshPointer();
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (focused && currLevelObj) RefreshPointer();
+        }
         ChapterAudio chapterAudio;
         TilePlayer activePlayer;
         TurnPresentation presentation;
@@ -29,6 +56,16 @@ namespace Puzzle1
         bool rewinding;
         internal static bool Rewinding => @this && @this.rewinding;
         internal bool CanUndo => !rewinding && !completed && !ShowingRetry && activePlayer && activePlayer.CanUndo;
+
+        void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null || PauseMenuController.BlocksInput || completed || !controls) return;
+            if (keyboard.rKey.wasPressedThisFrame && (ShowingRetry || controls.isActiveAndEnabled))
+                StartLevel();
+            else if (keyboard.qKey.wasPressedThisFrame && controls.isActiveAndEnabled)
+                Undo();
+        }
 
         internal void Undo()
         {
@@ -100,6 +137,7 @@ namespace Puzzle1
         }
         void OnDisable()
         {
+            if (@this == this) SetPointer(true);
             TilePlayer.CoinsChanged -= ShowCoins;
             TilePlayer.MovesChanged -= ShowMoves;
         }
@@ -121,7 +159,8 @@ namespace Puzzle1
 
         public void StartLevel()
         {
-            if (rewinding) return;
+            // The first level must still spawn under the intro/menu curtain.
+            if (rewinding || (currLevelObj && IrisTransition.EnteringGame)) return;
             // Restart, retry and continue all use this same existing button handler.
             int index = completed ? currLevel + 1 : currLevel;
             var prefab = PlayablePrefab(index);
@@ -138,8 +177,47 @@ namespace Puzzle1
                 prefab = PlayablePrefab(index);
             }
             if (!prefab) return;
+            if (completed && index != currLevel)
+            {
+                // The story belongs to the advance from the last grove, never a boss retry.
+                if (currLevel == 4 && index == 5 && prefab.TryGetComponent<SquirrelEncounter>(out _))
+                {
+                    if (inCutscene) return;
+                    var trail = Resources.Load<HazelTrail>("HazelTrail");
+                    if (trail)
+                    {
+                        IrisTransition.ChangeLevel(() => ShowTrail(trail, index, prefab));
+                        return;
+                    }
+                }
+                IrisTransition.ChangeLevel(() => SpawnLevel(index, prefab));
+                return;
+            }
+            SpawnLevel(index, prefab);
+        }
+
+        void ShowTrail(HazelTrail trail, int index, GameObject boss)
+        {
+            BeginCutscene();
+            currLevelObj.SetActive(false);
+            Destroy(currLevelObj);
+            var gui = SceneCanvas;
+            bool wasEnabled = gui.enabled;
+            gui.enabled = false;
+            chapterAudio.Enter(null);
+            var scene = Instantiate(trail);
+            currLevelObj = scene.gameObject;
+            scene.Play(() =>
+            {
+                gui.enabled = wasEnabled;
+                SpawnLevel(index, boss);
+            });
+        }
+
+        void SpawnLevel(int index, GameObject prefab)
+        {
             currLevel = index;
-            completed = false;
+            completed = inCutscene = false;
             retryAfterLossButton.SetActive(false);
             if (movesPanel) movesPanel.SetActive(true);
             continueButton.SetActive(false);
@@ -151,6 +229,10 @@ namespace Puzzle1
             }
             currLevelObj = Instantiate(prefab);
             activePlayer = currLevelObj.GetComponent<TilePlayer>();
+            var chase = currLevelObj.GetComponentInChildren<RabbitChase>();
+            var walls = currLevelObj.GetComponentInChildren<WallPlacer>();
+            usesPointer = (chase && chase.enabled) || (walls && walls.enabled);
+            RefreshPointer();
             var forest = currLevelObj.GetComponentInChildren<ForestInterface>();
             var restart = forest ? forest.restart : restartButton.GetComponent<Button>();
             TurnButtons.Bind(restart, this, presentation);
@@ -183,6 +265,7 @@ namespace Puzzle1
             if (campaign) LevelProgress.Complete(currLevel);
             restartButton.SetActive(false);
             continueButton.SetActive(true);
+            RefreshPointer();
         }
         public void Retry()
         {
@@ -191,6 +274,7 @@ namespace Puzzle1
             restartButton.SetActive(false);
             if (movesPanel) movesPanel.SetActive(false);
             retryAfterLossButton.SetActive(true);
+            RefreshPointer();
         }
     }
 }
