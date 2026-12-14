@@ -21,6 +21,9 @@ namespace Puzzle1
         TileMap tileMap;
         SquirrelEncounter encounter;
         RabbitChase chase;
+        BeaverReach reach;
+        WolfChapter wolves;
+        internal void Look(Vector2Int d) => facing = Quaternion.LookRotation(new Vector3(d.x,0,d.y));
         [HideInInspector] public Vector2Int playerPos;
         public static event System.Action<int> MovesChanged;
         public static event System.Action<int> CoinsChanged;
@@ -51,6 +54,8 @@ namespace Puzzle1
             tileMap = GetComponent<TileMap>();
             encounter = GetComponent<SquirrelEncounter>();
             chase = GetComponent<RabbitChase>();
+            reach = GetComponent<BeaverReach>();
+            wolves = GetComponent<WolfChapter>();
             Coins = 0;
             Moves = startMoves;
             playerPos = startPos;
@@ -70,7 +75,21 @@ namespace Puzzle1
             if (moving || direction == Vector2Int.zero || (chase && !chase.Ready))
                 yield break;
 
-            facing = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.y));
+            if (wolves)
+            {
+                moving = true;
+                yield return wolves.Move(direction, animator, speed);
+                moving = false;
+                yield break;
+            }
+            Look(direction);
+            if (reach && reach.boss)
+            {
+                moving = true;
+                yield return reach.Turn(direction, animator, speed);
+                moving = false;
+                yield break;
+            }
             if (!CanEnter(playerPos + direction))
             {
                 if (animator) animator.CrossFadeInFixedTime(Stomp, .06f, 0, .28f);
@@ -98,6 +117,13 @@ namespace Puzzle1
                     tileMap.CollectCoin(playerPos.x, playerPos.y);
                 if ((tile & TileType.water) != 0)
                 {
+                    if (reach)
+                    {
+                        if (reach.Cross(playerPos)) continue;
+                        yield return reach.Drown();
+                        moving = false;
+                        yield break;
+                    }
                     Moves = 0;
                     break;
                 }
@@ -151,7 +177,7 @@ namespace Puzzle1
 
         private void Update()
         {
-            if (PauseMenuController.BlocksInput || moving || Moves <= 0 || locked)
+            if (PauseMenuController.BlocksInput || moving || (Moves <= 0 && !(wolves && wolves.FreeTurn)) || locked)
                 return;
 
             var keyboard = Keyboard.current;
