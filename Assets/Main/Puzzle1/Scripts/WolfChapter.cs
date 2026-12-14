@@ -66,6 +66,26 @@ namespace Puzzle1
                 Tip(number==16?"Вой волка • поверни на 90° бесплатно":number==17?"Соедини повороты в цепочку":"Кувшинка выдержит один проход",4);
             }
         }
+        internal void Capture(TurnSnapshot snapshot)
+        {
+            int direction = last, trapsLeft = mask, animalCell = wolf, free = turn, hits = caught;
+            string text = hint.text;
+            float remaining = until - Time.time;
+            var howls = System.Array.ConvertAll(times, t => t - Time.time);
+            snapshot.TrackAll(wolves);
+            snapshot.TrackAll(snares);
+            snapshot.Track(arrow);
+            snapshot.OnRestore(() => {
+                last = direction;
+                mask = trapsLeft;
+                wolf = animalCell;
+                turn = free;
+                caught = hits;
+                for (int i = 0; i < times.Length; i++) times[i] = Time.time + howls[i];
+                Tip(text, remaining);
+            });
+        }
+
         void Tip(string s,float duration=9999){hint.text=s;until=Time.time+duration;}
         void Forecast(){
             Tip("Капканы  "+caught+" / 3    •    "+(last<0?"Волк ждёт первого хода":"Волк пойдёт "+names[last]));
@@ -100,11 +120,14 @@ namespace Puzzle1
             int dir=System.Array.IndexOf(WolfBoard.Dirs,d);
             if(dir<0||finished||TilePlayer.locked)yield break;
             if(boss){yield return Chase(dir,animator,speed);yield break;}
+            bool first = true;
             while(true){
                 d=WolfBoard.Dirs[dir];
                 if(FreeTurn&&dir%2==turn%2)yield break;
                 var next=pc.playerPos+d;
                 if(!Open(next))yield break;
+                if(first){pc.SaveTurn();first=false;}
+                else pc.Waypoint(hero);
                 if(!FreeTurn)TilePlayer.Moves--;
                 turn=-1; until=0; pc.Look(d);
                 if(!guards.ContainsKey(next))animator.CrossFadeInFixedTime(Run,.08f);
@@ -150,6 +173,7 @@ namespace Puzzle1
             int start=map.Index(pc.playerPos);
             int p=arena.Slide(start,dir,wolf,mask);
             if(start==p)yield break;
+            pc.SaveTurn();
             TilePlayer.Moves--;pc.Look(WolfBoard.Dirs[dir]);animator.CrossFadeInFixedTime(Run,.08f);
             yield return Travel(hero,Pos(map.Cell(p)),speed+1);
             pc.playerPos=map.Cell(p);animator.CrossFadeInFixedTime(Idle,.13f);
@@ -158,6 +182,7 @@ namespace Puzzle1
             var beast=wolves[0];
             int dest=arena.Slide(wolf,last,p,mask);
             if(dest!=wolf){
+                pc.BeginResponse();
                 arrow.gameObject.SetActive(false);running=true;Play(echo,.52f);
                 Face(beast,Pos(map.Cell(dest)));
                 yield return Travel(beast,Pos(map.Cell(dest)),5.9f);

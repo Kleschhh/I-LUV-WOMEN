@@ -10,6 +10,8 @@ namespace Hackathon.Menu
         [SerializeField] private AudioClip hoverSound;
         [SerializeField, Range(0, 1)] private float volume = .4f;
 
+        public void SetClip(AudioClip clip) => hoverSound = clip;
+
         private AudioSource audioSource;
         private Button button;
 

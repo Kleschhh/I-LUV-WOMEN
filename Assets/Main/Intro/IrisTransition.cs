@@ -47,27 +47,33 @@ namespace Hackathon.Intro
             curtain.enabled = false;
         }
 
-        public static void CloseToIntro()
+        public static void CloseFromMenu(bool playIntro)
         {
             var prefab = Resources.Load<GameObject>("Iris");
             if (!prefab || !prefab.TryGetComponent(out IrisTransition template) || !template.curtain)
             {
-                Debug.LogWarning("Resources/Iris is missing or incomplete. Loading the intro without the iris.");
-                SceneManager.LoadSceneAsync("IntroCutscene");
+                Debug.LogWarning("Resources/Iris is missing or incomplete. Loading without the iris.");
+                SceneManager.LoadSceneAsync(playIntro ? "IntroCutscene" : "GameScene");
                 return;
             }
 
             var overlay = Instantiate(template);
             overlay.ShowCurtain(1f);
-            overlay.StartCoroutine(overlay.LoadIntro());
+            overlay.StartCoroutine(overlay.LeaveMenu(playIntro));
         }
 
-        IEnumerator LoadIntro()
+        IEnumerator LeaveMenu(bool playIntro)
         {
             yield return AnimateIris(1f, 0f, MenuIrisSeconds);
             // Render a fully black frame before loading. The menu owns the curtain
             // until activation, so a slow load simply extends the black interval.
             yield return null;
+            if (!playIntro)
+            {
+                DontDestroyOnLoad(gameObject);
+                yield return LoadGame();
+                yield break;
+            }
             var intro = SceneManager.LoadSceneAsync("IntroCutscene");
             intro.allowSceneActivation = false;
             yield return new WaitForSecondsRealtime(.35f);
@@ -99,6 +105,11 @@ namespace Hackathon.Intro
             }
             curtain.color = Color.black;
             yield return new WaitForSecondsRealtime(.32f);
+            yield return LoadGame();
+        }
+
+        IEnumerator LoadGame()
+        {
             yield return SceneManager.LoadSceneAsync("GameScene");
             // Puzzle1Manager instantiates the level and its camera in Start.
             yield return null;

@@ -8,15 +8,25 @@ namespace Puzzle1
     {
         bool ready = false;
         [SerializeField] int coinsCount;
-        void Start()
+        internal void Capture(TurnSnapshot snapshot)
         {
-            transform.GetChild(0).gameObject.SetActive(false);
-            StartCoroutine(WaitToAppear());
+            bool visible = ready;
+            snapshot.OnRestore(() => {
+                StopAllCoroutines();
+                ready = visible;
+                transform.GetChild(0).gameObject.SetActive(ready);
+                if (isActiveAndEnabled && !ready) StartCoroutine(WaitToAppear());
+            });
+        }
+        void OnEnable()
+        {
+            transform.GetChild(0).gameObject.SetActive(ready);
+            if (!ready) StartCoroutine(WaitToAppear());
         }
         public void Collect()
         {
             if (ready) TilePlayer.Coins++;
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
         IEnumerator WaitToAppear()
         {

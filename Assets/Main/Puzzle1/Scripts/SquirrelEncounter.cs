@@ -40,6 +40,30 @@ namespace Puzzle1
         Vector3 leafSize;
         Quaternion leafRest;
         int marked;
+        PuzzleRandom random;
+
+        internal void Capture(TurnSnapshot snapshot)
+        {
+            var phase = State;
+            var target = Target;
+            int round = Round, markedCup = marked;
+            var order = (int[])slot.Clone();
+            var seed = random;
+            var text = prompt.text;
+            snapshot.TrackAll(cups);
+            snapshot.Track(fern);
+            snapshot.Track(finish.transform);
+            snapshot.Track(returnMark.transform);
+            snapshot.OnRestore(() => {
+                State = phase;
+                Target = target;
+                Round = round;
+                marked = markedCup;
+                order.CopyTo(slot, 0);
+                random = seed;
+                prompt.text = text;
+            });
+        }
         Quaternion boardAngle;
         float boardFov;
 
@@ -73,7 +97,7 @@ namespace Puzzle1
 
         void Prepare()
         {
-            marked=Round==0?1:Random.Range(0,3);
+            marked=Round==0?1:random.Range(0,3);
             TilePlayer.Moves=4;
             for(int i=0;i<3;i++)
             {
@@ -214,8 +238,8 @@ namespace Puzzle1
                         continue;
                     }
                 }
-                int a=Random.Range(0,3), b=(a+1+Random.Range(0,2))%3;
-                if(n==0||previous==a+b){a=System.Array.IndexOf(slot,marked);b=(a+1+Random.Range(0,2))%3;}
+                int a=random.Range(0,3), b=(a+1+random.Range(0,2))%3;
+                if(n==0||previous==a+b){a=System.Array.IndexOf(slot,marked);b=(a+1+random.Range(0,2))%3;}
                 if(Round==2&&a+b==2)b=1;
                 previous=a+b;
                 if(a>b) (a,b)=(b,a);
@@ -269,6 +293,7 @@ namespace Puzzle1
             if(StopsAt(p))
             {
                 Puzzle1Manager.DisablePlayer();
+                GetComponent<TilePlayer>().BeginResponse();
                 if(State==Phase.Choosing)
                 {
                     StartCoroutine(Uncover(p));

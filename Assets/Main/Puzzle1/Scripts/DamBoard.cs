@@ -38,6 +38,17 @@ namespace Puzzle1
             }
             return chosen;
         }
+        internal DamBoard Copy()
+        {
+            var copy = (DamBoard)MemberwiseClone();
+            copy.piece = (int[])piece.Clone();
+            copy.stops = (int[])stops.Clone();
+            copy.walls = (int[])walls.Clone();
+            copy.until = (int[])until.Clone();
+            copy.lily = (int[])lily.Clone();
+            return copy;
+        }
+
         public DamBoard Slide(int dir,out int hit,out bool drowned)
         {
             hit=-1;drowned=false;

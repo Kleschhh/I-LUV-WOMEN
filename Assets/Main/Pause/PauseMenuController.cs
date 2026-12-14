@@ -19,7 +19,7 @@ namespace Puzzle1
         static int resumeFrame = -1;
 
         // A click that closes the overlay must not also plant a carrot on the board.
-        public static bool BlocksInput => Time.timeScale == 0f || Time.frameCount == resumeFrame;
+        public static bool BlocksInput => Puzzle1Manager.Rewinding || Time.timeScale == 0f || Time.frameCount == resumeFrame;
 
         void Awake()
         {
@@ -32,7 +32,7 @@ namespace Puzzle1
 
         void Update()
         {
-            if (leaving || Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+            if (leaving || Puzzle1Manager.Rewinding || Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
             if (!overlay.activeSelf)
             {
                 previousSelection = EventSystem.current.currentSelectedGameObject;

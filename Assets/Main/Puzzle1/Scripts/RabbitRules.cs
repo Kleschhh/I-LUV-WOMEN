@@ -17,6 +17,37 @@ namespace Puzzle1
         public Cell? fruit;
         public bool ripe;
         public int round = -1, slides, saved, nextFruit = 3;
+        PuzzleRandom random;
+        internal void Capture(TurnSnapshot snapshot, Cell? pending)
+        {
+            var animals = (Cell[])rabbits.Clone();
+            var taken = (bool[])caught.Clone();
+            var obstacles = new Dictionary<Cell, int>(walls);
+            if (pending.HasValue) obstacles.Remove(pending.Value);
+            var patches = new HashSet<Cell>(grass);
+            var position = player;
+            var berry = fruit;
+            var ready = ripe;
+            var seed = random;
+            int step = round, count = slides, rescued = saved, next = nextFruit;
+            snapshot.OnRestore(() => {
+                animals.CopyTo(rabbits, 0);
+                taken.CopyTo(caught, 0);
+                walls.Clear();
+                foreach (var pair in obstacles) walls.Add(pair.Key, pair.Value);
+                grass.Clear();
+                grass.UnionWith(patches);
+                player = position;
+                fruit = berry;
+                ripe = ready;
+                round = step;
+                slides = count;
+                saved = rescued;
+                nextFruit = next;
+                random = seed;
+            });
+        }
+
         public bool Free(Cell p) => p.x>=0 && p.y>=0 && p.x<7 && p.y<7 && !walls.ContainsKey(p);
         public bool Occupied(Cell p, int except=-1)
         {
@@ -64,7 +95,7 @@ namespace Puzzle1
             if(options.Count==0){ nextFruit++; return; }
             int best=options.Min(o=>o.rank);
             var choices=options.Where(o=>o.rank<=best+1).ToArray();
-            fruit=choices[Random.Range(0,choices.Length)].pos;
+            fruit=choices[random.Range(0,choices.Length)].pos;
         }
 
         IEnumerable<Cell> Options(Cell from,int id)
@@ -92,7 +123,7 @@ namespace Puzzle1
                     int Score(Cell q)=>Distance(q,player)+(q.x!=player.x&&q.y!=player.y?2:0);
                     int best=choices.Max(Score);
                     choices.RemoveAll(q=>Score(q)!=best);
-                    p=choices[Random.Range(0,choices.Count)];
+                    p=choices[random.Range(0,choices.Count)];
                     path.Add(p);
                 }
                 return path;
@@ -134,7 +165,7 @@ namespace Puzzle1
                 }
             }
             Visit(start,0);
-            return plans[Random.Range(0,plans.Count)];
+            return plans[random.Range(0,plans.Count)];
         }
     }
 }

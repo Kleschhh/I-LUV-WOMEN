@@ -85,7 +85,7 @@ namespace Hackathon.Effects
             }
 
             // Start() positions the player and resets the counter. Ignore that initial teleport.
-            if(!started)
+            if(!started || Puzzle1Manager.Rewinding)
             {
                 started=true;
                 previousCoins=TilePlayer.Coins;

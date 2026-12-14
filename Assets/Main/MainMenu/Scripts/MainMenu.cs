@@ -7,9 +7,10 @@ namespace Hackathon.Menu
 {
     public sealed class MainMenu : MonoBehaviour
     {
-        [SerializeField] Button play, credits, quit, back, firstLevel;
+        [SerializeField] Button play, credits, quit, back;
         [SerializeField] CanvasGroup actions;
-        [SerializeField] GameObject overlay, levels, authors;
+        [SerializeField] GameObject overlay, authors;
+        [SerializeField] LevelSelection selection;
         [Header("Menu audio")]
         [SerializeField] MusicVolumeControl musicControl;
         [SerializeField] AudioClip theme, confirmSound, selectSound, backSound;
@@ -22,9 +23,6 @@ namespace Hackathon.Menu
 
         void Awake()
         {
-            foreach (var preview in levels.GetComponentsInChildren<RawImage>(true))
-                preview.enabled = preview.texture != null;
-
             music = GameSettings.CreateSource(gameObject, isMusic: true);
             music.clip = theme;
             music.loop = true;
@@ -32,7 +30,8 @@ namespace Hackathon.Menu
             buttons = GameSettings.CreateSource(gameObject);
             buttons.volume = buttonVolume;
 
-            voices = NarrationDropdown.Create(levels.transform, firstLevel);
+            Button firstLevel = selection.Initialize(StartStory);
+            voices = NarrationDropdown.Create(selection.transform, firstLevel);
             voices.SetValueWithoutNotify(NarrationSettings.Selected);
             voices.onValueChanged.AddListener(index =>
             {
@@ -40,20 +39,19 @@ namespace Hackathon.Menu
                 Click(selectSound);
             });
 
-            play.onClick.AddListener(() => Open(levels, play));
-            credits.onClick.AddListener(() => Open(authors, credits));
+            play.onClick.AddListener(() => Open(play));
+            credits.onClick.AddListener(() => Open(credits));
             quit.onClick.AddListener(Quit);
             back.onClick.AddListener(Close);
-            firstLevel.onClick.AddListener(StartStory);
         }
 
-        void StartStory()
+        void StartStory(int index)
         {
-            if (startingStory) return;
+            if (startingStory || !selection.isActiveAndEnabled || !selection.TrySelect(index)) return;
             startingStory = true;
-            voices.interactable = firstLevel.interactable = back.interactable = false;
+            voices.interactable = back.interactable = false;
             Click(selectSound);
-            IrisTransition.CloseToIntro();
+            IrisTransition.CloseFromMenu(playIntro: index == 0);
         }
 
         void Start()
@@ -74,14 +72,18 @@ namespace Hackathon.Menu
                 !voices.ConsumeEscape()) Close();
         }
 
-        void Open(GameObject panel, Button source)
+        void Open(Button source)
         {
             Click(source == play ? confirmSound : selectSound);
             opener = source;
             actions.interactable = actions.blocksRaycasts = false;
             musicControl.gameObject.SetActive(false);
-            levels.SetActive(panel == levels);
-            authors.SetActive(panel == authors);
+            bool showLevels = source == play;
+            var window = (RectTransform)selection.transform.parent;
+            window.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, showLevels ? 1000f : 724f);
+            selection.gameObject.SetActive(showLevels);
+            authors.SetActive(!showLevels);
+            if (showLevels) selection.Refresh();
             overlay.SetActive(true);
             back.Select();
         }

@@ -22,6 +22,48 @@ namespace Puzzle1
         public Renderer[] floodBeds;
         // A pad is spent on contact but supports its rider until she actually leaves.
         Transform occupiedPad;
+        int padGeneration;
+        readonly HashSet<Transform> sinking = new();
+        internal bool Sinking => sinking.Count != 0;
+
+        internal void Capture(TurnSnapshot snapshot)
+        {
+            var available = new Dictionary<Vector2Int, Transform>(lilies);
+            var held = occupiedPad;
+            foreach (var pad in pads)
+            {
+                // A pad already sinking when a new slide starts is irreversibly spent.
+                if (sinking.Contains(pad))
+                    snapshot.OnRestore(() => pad.gameObject.SetActive(false));
+                else snapshot.Track(pad);
+            }
+            snapshot.OnRestore(() => {
+                padGeneration++;
+                occupiedPad = null;
+                lilies.Clear();
+                foreach (var pair in available) lilies.Add(pair.Key, pair.Value);
+                if (held) StandOn(held);
+            });
+            if (!boss) return;
+
+            var saved = board.Copy();
+            string text = hint.text;
+            float remaining = tipUntil - Time.time;
+            var materials = floodBeds.Select(r => r ? r.sharedMaterial : null).ToArray();
+            snapshot.TrackAll(pieces);
+            snapshot.TrackAll(shrubs);
+            snapshot.TrackAll(tiles);
+            snapshot.TrackAll(gates);
+            snapshot.TrackAll(spills);
+            snapshot.TrackAll(alerts);
+            snapshot.OnRestore(() => {
+                board = saved;
+                shake = gesture = rage = 0;
+                for (int i = 0; i < materials.Length; i++)
+                    if (floodBeds[i]) floodBeds[i].sharedMaterial = materials[i];
+                Tip(text, remaining);
+            });
+        }
         public DamBoard board;
         public string solution;
         public bool ended, drowning;
@@ -100,6 +142,7 @@ namespace Puzzle1
         }
         void Tip(string label,float seconds){hint.text=label;tipUntil=Time.time+seconds;}
         void LateUpdate(){
+            if (Puzzle1Manager.Rewinding) return;
             float time=Time.time;
             if(ended){
                 if(drowning){hud.title.text="Течение унесло тебя";hud.caption.text="Попробуй другой путь по кувшинкам.";}
@@ -152,14 +195,21 @@ namespace Puzzle1
             StartCoroutine(ReleaseWhenClear(leaf));
         }
         IEnumerator ReleaseWhenClear(Transform leaf){
+            int generation = padGeneration;
             Vector3 at=leaf.localPosition;
             while(!finale){
+                if (generation != padGeneration) yield break;
+                if (Puzzle1Manager.Rewinding) { yield return null; continue; }
                 var delta=hero.localPosition-at;
                 if(delta.x*delta.x+delta.z*delta.z>.19f)break;
                 yield return null;
             }
             if(occupiedPad==leaf)occupiedPad=null;
-            if(!finale)yield return Sink(leaf);
+            if(!finale){
+                sinking.Add(leaf);
+                yield return Sink(leaf);
+                sinking.Remove(leaf);
+            }
         }
         IEnumerator Ring(Vector3 center,float size){
             if(!ripple)yield break;
@@ -217,10 +267,13 @@ namespace Puzzle1
             int delta=dir.x-dir.y*10;
             var next=board.Slide(delta,out int hit,out bool lost);
             if(next==null){
+                pc.Look(dir);
                 Tip("Нужны две клетки\nдля разгона",1.25f);
                 if(animator)animator.CrossFadeInFixedTime("Base Layer.Angry_Stomp",.06f,0,.28f);
                 yield break;
             }
+            pc.SaveTurn();
+            pc.Look(dir);
             if(animator)animator.CrossFadeInFixedTime("Base Layer.Running",.08f,0,0);
             for(int q=board.player+delta;;q+=delta){
                 pc.playerPos=Cell(q);var dest=Pos(q);
@@ -232,6 +285,7 @@ namespace Puzzle1
             }
             if(lost&&board.Wet(next.player)&&!board.lily.Contains(next.player)){yield return Drown();yield break;}
             if(animator)animator.CrossFadeInFixedTime("Base Layer.Idle_4",.13f,0,0);
+            pc.BeginResponse();
             resolving=true;
             foreach(var a in alerts)a.gameObject.SetActive(false);
             if(hit>=0){

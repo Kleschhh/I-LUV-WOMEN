@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21bbc414dbcd48318b69d47f1dbee561, type: 3}
+  m_Name: TurnPresentation
+  m_EditorClassIdentifier: Assembly-CSharp::Puzzle1.TurnPresentation
+  undo:
+  - {fileID: 21300000, guid: 1f47dc16ea764fdb976ff5cd1ebc702f, type: 3}
+  - {fileID: 21300002, guid: 1f47dc16ea764fdb976ff5cd1ebc702f, type: 3}
+  - {fileID: 21300004, guid: 1f47dc16ea764fdb976ff5cd1ebc702f, type: 3}
+  restart:
+  - {fileID: 21300000, guid: d4810507bad8494bb93c06ffe1b56e5b, type: 3}
+  - {fileID: 21300002, guid: d4810507bad8494bb93c06ffe1b56e5b, type: 3}
+  - {fileID: 21300004, guid: d4810507bad8494bb93c06ffe1b56e5b, type: 3}
+  hover: {fileID: 8300000, guid: fc155a0df1ca76a44923df6c7692eef2, type: 3}
+  grayscale: {fileID: 4800000, guid: 3400731a038445a2aa806a018c3156ae, type: 3}
+  rewind: {fileID: 4800000, guid: 14c2c98ed84944618164d9adcde1eb2c, type: 3}
+  duration: 0.42
+  interference: 0.62
+  distortion: 0.52
+  noise: 0.45
+  chromatic: 0.46
+  volume: 0.46

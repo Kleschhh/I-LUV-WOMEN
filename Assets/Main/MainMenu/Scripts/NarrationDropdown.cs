@@ -21,7 +21,7 @@ namespace Hackathon.Menu
             field.anchorMin = field.anchorMax = field.pivot = Vector2.right;
             field.anchoredPosition = new Vector2(-100f, 40f);
             var dropdown = field.gameObject.AddComponent<NarrationDropdown>();
-            dropdown.Build(field, level.GetComponentInChildren<Text>(true), level.image.material);
+            dropdown.Build(field, level.GetComponentInChildren<Text>(true), level.GetComponent<Image>().material);
             return dropdown;
         }
 

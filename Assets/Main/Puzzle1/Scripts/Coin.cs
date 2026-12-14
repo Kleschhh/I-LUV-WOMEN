@@ -6,7 +6,7 @@ namespace Puzzle1
         public void Collect()
         {
             TilePlayer.Coins++;
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 }

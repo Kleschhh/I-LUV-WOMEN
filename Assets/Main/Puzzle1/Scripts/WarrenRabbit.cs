@@ -27,7 +27,7 @@ namespace Puzzle1
         }
         void LateUpdate()
         {
-            if(gone) return;
+            if(gone || Puzzle1Manager.Rewinding) return;
             if(!jumping)
                 body.parent.localRotation=Quaternion.Slerp(body.parent.localRotation,Quaternion.Euler(0,158+phase*66,0),1-Mathf.Exp(-5*Time.deltaTime));
             clock+=Time.deltaTime*(1-.83f*extension-.48f*flop);
@@ -58,6 +58,23 @@ namespace Puzzle1
             tiredMark.localScale=Vector3.one*(flop*(1.15f+.09f*sway));
             aura.intensity=(.119f+.022f*sway)*(1+extension+.42f*flop);
         }
+        internal void Capture(TurnSnapshot snapshot)
+        {
+            bool hidden = gone, sleepy = tired;
+            float rest = flop;
+            snapshot.Track(transform);
+            snapshot.Track(body);
+            snapshot.Track(body.parent);
+            snapshot.Track(shadow);
+            snapshot.Track(tiredMark);
+            snapshot.OnRestore(() => {
+                gone = hidden;
+                tired = sleepy;
+                flop = rest;
+                sparks.Clear();
+            });
+        }
+
         public IEnumerator Hop(Vector3 dest)
         {
             tired=false;

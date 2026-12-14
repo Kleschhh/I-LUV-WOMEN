@@ -27,12 +27,71 @@ namespace Puzzle1
         AudioSource sounds;
         Cell? pending;
         bool extra, lost;
+        int animations;
+        internal bool Animating => animations > 0;
+        TilePlayer player;
+        IEnumerator Animate(IEnumerator action)
+        {
+            animations++;
+            try { yield return action; }
+            finally { animations--; }
+        }
+
+        // Planting is the optional first part of a slide. A cancelled preview costs no turn.
+        internal void Capture(TurnSnapshot snapshot)
+        {
+            var planting = pending;
+            int stock = Stock + (planting.HasValue ? 1 : 0);
+            bool bonus = extra;
+            rules.Capture(snapshot, planting);
+            foreach (var actor in actors) actor.Capture(snapshot);
+            snapshot.Track(preview);
+            snapshot.Track(raspberry);
+            snapshot.OnRestore(() => {
+                if (planting is Cell p) map.map[p.x,p.y] &= ~TileType.wall;
+                pending = null;
+                Stock = stock;
+                extra = bonus;
+                selection.gameObject.SetActive(false);
+                cursor.gameObject.SetActive(false);
+                hintUntil = 0;
+                foreach (var root in roots.Values.Concat(bushes.Values))
+                {
+                    root.gameObject.SetActive(false);
+                    Destroy(root.gameObject);
+                }
+                roots.Clear();
+                bushes.Clear();
+                foreach (var cell in rules.grass)
+                {
+                    var bush = bushes[cell] = NewCarrot(cell);
+                    var stem = bush.GetChild(0);
+                    var crown = stem.Find("Crown");
+                    stem.localPosition = Vector3.up * (-crown.localPosition.y - .077f);
+                    stem.localRotation = Quaternion.identity;
+                    crown.localScale *= 1.25f;
+                    stem.Find("CarrotRoot").gameObject.SetActive(false);
+                    bush.gameObject.SetActive(!rules.walls.ContainsKey(cell));
+                }
+                foreach (var cell in rules.walls.Keys) roots[cell] = NewCarrot(cell);
+            });
+        }
+
+        Transform NewCarrot(Cell cell)
+        {
+            var item = Instantiate(carrot, transform, false);
+            item.name = "Морковь " + cell;
+            item.localPosition = Pos(cell);
+            item.gameObject.SetActive(true);
+            return item;
+        }
         float hintUntil;
         const float Floor=-.5f;
         Vector3 Pos(Cell p)=>new Vector3(p.x,Floor,p.y);
 
         IEnumerator Start()
         {
+            player=GetComponent<TilePlayer>();
             map=GetComponent<TileMap>();
             sounds=Hackathon.GameSettings.CreateSource(gameObject);
             Puzzle1Manager.DisablePlayer();
@@ -104,7 +163,7 @@ namespace Puzzle1
             var mouse=Mouse.current;
             Vector2 point=mouse.position.ReadValue();
             var cell=PointToCell(point);
-            bool overUI=RectTransformUtility.RectangleContainsScreenPoint(hud.restart.GetComponent<RectTransform>(),point);
+            bool overUI=TurnButtons.Contains(hud.restart, point);
             bool can=!overUI && cell.HasValue && !pending.HasValue && Stock>0 && rules.CanPlace(cell.Value);
             cursor.gameObject.SetActive(can);
             if(can) cursor.localPosition=Pos(cell.Value)+Vector3.up*.053f;
@@ -113,7 +172,7 @@ namespace Puzzle1
 
         public bool Place(Cell cell)
         {
-            if(!Ready || TilePlayer.locked) return false;
+            if(PauseMenuController.BlocksInput || !Ready || TilePlayer.locked) return false;
             if(pending==cell)
             {
                 Stock++;
@@ -124,7 +183,7 @@ namespace Puzzle1
                 pending=null;
                 selection.gameObject.SetActive(false);
                 if(bushes.TryGetValue(cell,out var prior)) prior.gameObject.SetActive(true);
-                StartCoroutine(Withdraw(removed));
+                StartCoroutine(Animate(Withdraw(removed)));
                 Play(plant,.18f,1.43f);
                 return true;
             }
@@ -132,18 +191,15 @@ namespace Puzzle1
             if(Stock<=0||!rules.CanPlace(cell)) return false;
             pending=cell;
             Stock--;
-            var item=Instantiate(carrot,transform,false);
-            item.name="Морковь "+cell;
-            item.localPosition=Pos(cell);
+            var item=NewCarrot(cell);
             if(bushes.TryGetValue(cell,out var old)) old.gameObject.SetActive(false);
-            item.gameObject.SetActive(true);
             roots[cell]=item;
             rules.walls[cell]=rules.slides+3;
             map.map[cell.x,cell.y]|=TileType.wall;
             cursor.gameObject.SetActive(false);
             selection.localPosition=Pos(cell)+Vector3.up*.065f;
             selection.gameObject.SetActive(true);
-            StartCoroutine(Plant(item));
+            StartCoroutine(Animate(Plant(item)));
             Play(plant,.31f);
             return true;
         }
@@ -230,7 +286,7 @@ namespace Puzzle1
                 if(rules.caught[i]||rules.rabbits[i]!=p) continue;
                 rules.caught[i]=true;
                 TilePlayer.Coins++;
-                StartCoroutine(actors[i].Catch(Pos(p)+Vector3.up*.55f));
+                StartCoroutine(Animate(actors[i].Catch(Pos(p)+Vector3.up*.55f)));
             }
             if(rules.ripe && rules.fruit==p) Rescue();
             return TilePlayer.Coins==3;
@@ -268,6 +324,7 @@ namespace Puzzle1
 
         IEnumerator Respond()
         {
+            player.BeginResponse();
             rules.round++;
             for(int i=0;i<3;i++)
             {
@@ -278,6 +335,7 @@ namespace Puzzle1
                 {
                     rules.rabbits[i]=q;
                     yield return actors[i].Hop(Pos(q));
+                    player.Waypoint(actors[i].transform);
                     Play(landing,.081f,1+.11f*i);
                     if(rules.ripe && rules.fruit==q)
                     {
@@ -320,6 +378,8 @@ namespace Puzzle1
             }
             if(!RabbitRules.Directions.Any(d=>rules.Free(rules.player+d))){ Finish(false,"Нет пути"); yield break; }
             for(int i=0;i<3;i++) actors[i].tired=RabbitRules.Tired(i,rules.round+1);
+            // A catch can outlast an extra slide with no rabbit response.
+            while (Animating) yield return null;
             Ready=true;
             Puzzle1Manager.EnablePlayer();
         }

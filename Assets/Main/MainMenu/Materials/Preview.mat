@@ -30,8 +30,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _Button: 0
-    - _Shape: 1.56
-    - _Stroke: 0.009
+    - _PanelOpacity: 0.993
+    - _Shape: 1.9565217
+    - _Stroke: 0.014
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

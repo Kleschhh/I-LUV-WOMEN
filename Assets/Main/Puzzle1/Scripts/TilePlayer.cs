@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Puzzle1
@@ -18,6 +19,39 @@ namespace Puzzle1
         Animator animator;
         Quaternion facing;
         bool moving;
+        readonly Stack<TurnSnapshot> history = new();
+        internal bool CanUndo => history.Count > 0 && !moving && !locked && isActiveAndEnabled &&
+            !PauseMenuController.BlocksInput && (!chase || (chase.Ready && !chase.Animating)) &&
+            (!reach || !reach.Sinking) && (!TurnManager.@this || !TurnManager.@this.ProcessingTurn);
+
+        internal void SaveTurn()
+        {
+            var turn = new TurnSnapshot(tileMap, this, player);
+            var heading = facing;
+            turn.OnRestore(() => {
+                facing = heading;
+                if (animator) animator.Play(Idle, 0, 0);
+            });
+            if (encounter) encounter.Capture(turn);
+            if (chase) chase.Capture(turn);
+            if (reach) reach.Capture(turn);
+            if (wolves) wolves.Capture(turn);
+            history.Push(turn);
+        }
+
+        internal void BeginResponse()
+        {
+            if (history.Count > 0) history.Peek().BeginResponse();
+        }
+
+        internal void Waypoint(Transform actor)
+        {
+            if (history.Count > 0) history.Peek().Waypoint(actor);
+        }
+
+        internal TurnSnapshot Previous => history.Peek();
+        internal void CommitUndo() => history.Pop();
+        void OnDisable() => history.Clear();
         TileMap tileMap;
         SquirrelEncounter encounter;
         RabbitChase chase;
@@ -72,7 +106,7 @@ namespace Puzzle1
 
         public IEnumerator MovePlayer(Vector2Int direction)
         {
-            if (moving || direction == Vector2Int.zero || (chase && !chase.Ready))
+            if (PauseMenuController.BlocksInput || locked || moving || direction == Vector2Int.zero || (chase && !chase.Ready))
                 yield break;
 
             if (wolves)
@@ -82,7 +116,6 @@ namespace Puzzle1
                 moving = false;
                 yield break;
             }
-            Look(direction);
             if (reach && reach.boss)
             {
                 moving = true;
@@ -92,10 +125,13 @@ namespace Puzzle1
             }
             if (!CanEnter(playerPos + direction))
             {
+                Look(direction);
                 if (animator) animator.CrossFadeInFixedTime(Stomp, .06f, 0, .28f);
                 yield break;
             }
 
+            SaveTurn();
+            Look(direction);
             if (chase) chase.BeginSlide();
             else TurnManager.@this?.PlayerTurnStartedMoving();
             moving = true;
@@ -172,6 +208,7 @@ namespace Puzzle1
 
         private void LateUpdate()
         {
+            if (Puzzle1Manager.Rewinding) return;
             player.localRotation = Quaternion.RotateTowards(player.localRotation, facing, turnSpeed * Time.deltaTime);
         }
 
