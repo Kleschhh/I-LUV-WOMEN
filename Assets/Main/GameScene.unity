@@ -520,10 +520,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzle1.Puzzle1Manager
   levels:
-  - {fileID: 3870001546383514274, guid: b148ac1bfb0a37e4da17bd0d70e56aab, type: 3}
-  - {fileID: 9205234947180213308, guid: 07771fc34df1fd644bf42f42336c1b75, type: 3}
-  - {fileID: 6391490477519026804, guid: 7269db77752d3784591ee370f11af276, type: 3}
-  - {fileID: 1201126715831317890, guid: be917880a6d78914b8b78cc443c8d1b1, type: 3}
+  - {fileID: 8001022323033615902, guid: b2bcb5280c02e574ea0272e3ec4ca82b, type: 3}
+  - {fileID: 9203540535623145493, guid: ab8b175cddb9c224f9ba25221317e920, type: 3}
+  - {fileID: 2524433717397711784, guid: 9ff173dbe387d0043a3de9ccc73ce7fe, type: 3}
+  - {fileID: 8424727978081343525, guid: c623646fb9d9ada47856e7b9dbbccbb6, type: 3}
   - {fileID: 2746993820566086902, guid: 9772b8d7bdbb9d74c8377c9f6a1f746d, type: 3}
   - {fileID: 7774390116581525751, guid: a794a6d461a4bcd4ba0d38f67d5ffdf7, type: 3}
   - {fileID: 7958808028828273851, guid: 89c5661382c3cef4c8ef4a33d05e8f04, type: 3}

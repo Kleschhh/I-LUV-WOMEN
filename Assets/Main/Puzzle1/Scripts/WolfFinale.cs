@@ -18,6 +18,21 @@ namespace Puzzle1
         public TMPro.TMP_Text caption;
         public CanvasGroup subtitles;
         public Transform garden,threshold;
+        public Transform skyline;
+        public GameObject outerGround;
+        public Renderer heath;
+        public Material distantHeath;
+        public ParticleSystem pollen;
+        public CanvasGroup skipFade;
+        // A distant painted valley behind the 3D treeline, revealed during the crane shot.
+        void Horizon(float lift){
+            var cam=reach.eye;
+            float depth=Mathf.Min(65f,cam.farClipPlane*.83f);
+            float h=2*depth*Mathf.Tan(cam.fieldOfView*Mathf.Deg2Rad*.5f);
+            float width=Mathf.Max(h*cam.aspect,h*1.78f);
+            skyline.localScale=new Vector3(width*1.03f,width*.58f,1);
+            skyline.localPosition=new Vector3(-.011f*h*cam.transform.forward.x,h*(.83f-.33f*lift)-width*.29f,depth);
+        }
         public Button skip;
         BeaverReach reach;
         Transform hero,body;
@@ -77,6 +92,7 @@ namespace Puzzle1
             voice.Stop(); if(i>=0){voice.clip=lines[i];voice.Play();}caption.text=text;subtitles.alpha=0;
         }
         public IEnumerator Begin(Transform beast){
+            GetComponent<WolfChapter>().arrow.gameObject.SetActive(false);
             var hud=reach.hud;foreach(var image in hud.GetComponentsInChildren<RawImage>())if(image.transform.parent==hud.transform)image.enabled=false;hud.counter.SetActive(false);hud.restart.gameObject.SetActive(false);
             voice=Hackathon.GameSettings.CreateSource(gameObject);
             var bed=GetComponentInChildren<ForestSoundscape>();
@@ -86,7 +102,7 @@ namespace Puzzle1
             var skin=beast.GetComponentInChildren<SkinnedMeshRenderer>();
             var props=new MaterialPropertyBlock();
             var view=reach.eye.transform;var oldPos=view.localPosition;var oldRot=view.localRotation;
-            var target=beast.localPosition+Vector3.up*.39f;
+            var target=beast.localPosition+Vector3.up*.33f;
             var cameraOffset=new Vector3(.72f,1.1f,-1.73f);
             var towards=Quaternion.LookRotation(-cameraOffset);
             var startRotation=beast.localRotation;
@@ -98,6 +114,9 @@ namespace Puzzle1
                 beast.localScale=Vector3.one*(1+t*.28f);
                 Fade(new Color(.01f,.025f,.06f),Mathf.Clamp01((t-.87f)*8));
             });
+            outerGround.SetActive(false);
+            heath.sharedMaterial=distantHeath;
+            skyline.gameObject.SetActive(true);
             garden.gameObject.SetActive(true);beast.gameObject.SetActive(false);board.gameObject.SetActive(false);
             foreach(var x in GetComponent<WolfChapter>().stones.Concat(GetComponent<WolfChapter>().bushes))x.gameObject.SetActive(false);
             hero.localPosition=Centre;hero.Find("Player compass").gameObject.SetActive(false);
@@ -121,6 +140,7 @@ namespace Puzzle1
             skip.gameObject.SetActive(true);skip.onClick.AddListener(Menu);
             int i=-1;var night=moon.color;
             int choice=NarrationSettings.Selected;
+            var positions=lanterns.Cast<Transform>().Select(x=>x.localPosition).ToArray();
             float b=lines[2+choice].length+1.05f,c=b+lines[choice].length+.55f,d=c+4.4f,e=d+5.25f,cut=0;
             for(float t=0;t<e+8;t+=Time.deltaTime){
                 float Ramp(float start,float seconds)=>Mathf.SmoothStep(0,1,(t-start)/seconds);
@@ -134,7 +154,10 @@ namespace Puzzle1
                     if(i==3)Subtitle(-1,"Пусть все, кто заблудился, найдут дорогу домой.");
                     if(i==4){caption.text="";voice.PlayOneShot(bloom,.68f);lanterns.gameObject.SetActive(true);dawn.gameObject.SetActive(true);threshold.gameObject.SetActive(true);}
                 }
-                subtitles.alpha=i<4?Mathf.Clamp01((t-cut)*6):0;
+                float remaining=(i==0?b:i==1?c:i==2?d:e)-t;
+                subtitles.alpha=i<4?Ramp(cut,.32f)*Mathf.SmoothStep(0,1,remaining/.24f):0;
+                skipFade.alpha=Ramp(.42f,.5f)*(1-Ramp(e+3.4f,1.3f));
+                skipFade.interactable=skipFade.blocksRaycasts=skipFade.alpha>.1f;
                 float gather=Ramp(b-2,c-b+2),sun=Ramp(e-.3f,4.7f);
                 for(int j=0;j<arms.Length;j++)arms[j].localRotation=Quaternion.Slerp(initial[j],pose[j],Ramp(b-2,3));
                 float liftHands=Ramp(c-3,4)*(.12f+.016f*Mathf.Sin(2*t));
@@ -154,25 +177,33 @@ namespace Puzzle1
                 float open=Ramp(c-1.6f,3);
                 flower.localScale=Vector3.one*open*.47f*(1+.045f*Mathf.Sin(t*3));
                 flower.rotation=Quaternion.Euler(-39,12*t,0);
+                pollen.transform.position=focus;
+                var emission=pollen.emission;
+                emission.rateOverTime=(3+open*14)*(1-Ramp(e+1,3));
+                if(i==2&&cut==t)pollen.Emit(30);
+                if(i==4&&cut==t)pollen.Emit(58);
                 heart.intensity=.026f+gather*.048f+open*.083f+sun*.046f;
                 if(t<b)Shot(new Vector3(2.3f-.21f*t,2.4f-.18f*t,-3.6f+.17f*t),new Vector3(0,.54f,0),47);
                 else if(t<c)Shot(new Vector3(-1.43f+gather*.54f,1.17f,-1.77f+gather*.45f),aim,39);
                 else if(t<e)Shot(new Vector3(.67f+.075f*(t-c),1.06f,-1.19f-.062f*(t-c)),aim+Vector3.up*.035f,38);
                 else{
                     float lift=Ramp(e,8);
-                    Shot(new Vector3(1.34f-lift*1.34f,1.1f+5.9f*lift,-1.84f-3.6f*lift),new Vector3(0,.57f,3.8f*lift),41+lift*11);
+                    Shot(new Vector3(1.34f-lift*1.34f,1.1f+6.14f*lift,-1.84f-6.92f*lift),new Vector3(0,.57f+1.65f*lift,3.2f*lift),41+lift*10);
                     for(int j=0;j<lanterns.childCount;j++){
                         var lamp=lanterns.GetChild(j);
-                        lamp.localScale=Vector3.one*Ramp(e+j*.115f,.7f);
-                        lamp.localPosition+=Vector3.up*Time.deltaTime*(.16f+.08f*Mathf.Sin(t+j));
+                        lamp.localScale=Vector3.one*(.58f+.16f*Mathf.Sin(j*2.7f))*Ramp(e+j*.115f,.7f);
+                        float age=Mathf.Max(0,t-e-j*.115f);
+                        lamp.localPosition=positions[j]+new Vector3(.14f*Mathf.Sin(age*1.2f+j),age*(.19f+.04f*Mathf.Sin(j)),.09f*age);
+                        lamp.rotation=view.rotation;
                     }
                     lightRing.localScale=Vector3.one*(.05f+Ramp(e,4)*19);
                     moon.color=Color.Lerp(night,new Color(1,.77f,.53f),sun);moon.intensity=1.46f+1.63f*sun;
                     reach.eye.backgroundColor=Color.Lerp(new Color(.055f,.088f,.148f),new Color(.97f,.61f,.41f),sun);
                     moon.transform.rotation=Quaternion.Euler(46-17*sun,-43-66*sun,0);
-                    dawn.localScale=Vector3.one*sun;
+                    dawn.localScale=Vector3.one*sun*.33f;
                     threshold.localScale=Vector3.one*Ramp(e+2.1f,2.25f);
                 }
+                Horizon(Ramp(e,7));
                 Fade(Color.black,Mathf.Max(1-Ramp(0,1),Ramp(e+6.7f,1.3f)));
                 yield return null;
             }
