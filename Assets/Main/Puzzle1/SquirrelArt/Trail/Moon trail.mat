@@ -23,12 +23,12 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _Grass:
+    - _Path:
         m_Texture: {fileID: 2800000, guid: 5b03287764e7aff4db5dff81e7e909ee, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Soil:
-        m_Texture: {fileID: 2800000, guid: 1c1ff5fde610a4643b28c4086cd78b5e, type: 3}
+    - _Verge:
+        m_Texture: {fileID: 2800000, guid: f9a6ca98fb21ce24e8a439897ba418df, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
