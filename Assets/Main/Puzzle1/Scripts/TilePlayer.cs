@@ -21,6 +21,7 @@ namespace Puzzle1
         TileMap tileMap;
         SquirrelEncounter encounter;
         RabbitChase chase;
+        BeaverReach reach;
         [HideInInspector] public Vector2Int playerPos;
         public static event System.Action<int> MovesChanged;
         public static event System.Action<int> CoinsChanged;
@@ -51,6 +52,7 @@ namespace Puzzle1
             tileMap = GetComponent<TileMap>();
             encounter = GetComponent<SquirrelEncounter>();
             chase = GetComponent<RabbitChase>();
+            reach = GetComponent<BeaverReach>();
             Coins = 0;
             Moves = startMoves;
             playerPos = startPos;
@@ -71,6 +73,13 @@ namespace Puzzle1
                 yield break;
 
             facing = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.y));
+            if (reach && reach.boss)
+            {
+                moving = true;
+                yield return reach.Turn(direction, animator, speed);
+                moving = false;
+                yield break;
+            }
             if (!CanEnter(playerPos + direction))
             {
                 if (animator) animator.CrossFadeInFixedTime(Stomp, .06f, 0, .28f);
@@ -98,6 +107,13 @@ namespace Puzzle1
                     tileMap.CollectCoin(playerPos.x, playerPos.y);
                 if ((tile & TileType.water) != 0)
                 {
+                    if (reach)
+                    {
+                        if (reach.Cross(playerPos)) continue;
+                        yield return reach.Drown();
+                        moving = false;
+                        yield break;
+                    }
                     Moves = 0;
                     break;
                 }

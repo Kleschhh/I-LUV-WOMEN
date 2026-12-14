@@ -530,6 +530,11 @@ MonoBehaviour:
   - {fileID: 7953276860966496311, guid: 5a2ab43506f7b0e4fa2137f09ddd17b1, type: 3}
   - {fileID: 8405854796444344801, guid: bda08b199e236fb4ca2125ce14b5de24, type: 3}
   - {fileID: 7774390116581525751, guid: 93a29bbfbe70c1d409f3c2765815077b, type: 3}
+  - {fileID: 582408225493422531, guid: b6d75055d234edb40b8f1775ac8858b7, type: 3}
+  - {fileID: 6376352123575690895, guid: 4d02bc7ae8112a74785472e403648ff4, type: 3}
+  - {fileID: 2481008829725915686, guid: 7d11dbb207381d041888a9ad1cd07f95, type: 3}
+  - {fileID: 1886568242389829357, guid: 6a2a4f1382d846a4f9a87c964a2bcffa, type: 3}
+  - {fileID: 5848085462570900145, guid: a3d2579adf1e01546b0d202d8c53838d, type: 3}
   movesPanel: {fileID: 0}
   restartButton: {fileID: 956796566}
   continueButton: {fileID: 77088522}
