@@ -62,17 +62,25 @@ namespace Hackathon.Effects
         struct Streak
         {
             public Vector3 origin, forward, waveAxis, curlAxis;
-            public float age, speed, distance, tail, amplitude, waveNumber, phase, width;
+            public float age, speed, distance, tail, amplitude, waveNumber, phase, phaseSin, width;
             public float curlAt, curlSpan, curlRadius;
             public int turns;
         }
 
+        struct TrailSample
+        {
+            public float t, width;
+            public Color color;
+        }
+
         readonly List<Streak> active = new List<Streak>();
-        readonly List<Vector3> vertices = new List<Vector3>();
-        readonly List<Vector3> tangents = new List<Vector3>();
-        readonly List<Vector2> ribbon = new List<Vector2>();
-        readonly List<Color32> colors = new List<Color32>();
-        readonly List<int> indices = new List<int>();
+        TrailSample[] profile;
+        Vector3[] vertices, tangents;
+        Vector2[] ribbon;
+        Color32[] colors;
+        int[] indices;
+        bool geometryDirty = true;
+        int uploadedVertices;
         System.Random random;
         int currentSeed;
         float nextEmission;
@@ -94,6 +102,7 @@ namespace Hackathon.Effects
 
         void OnEnable()
         {
+            PrepareGeometry();
             Restart();
 #if UNITY_EDITOR
             previewClock = EditorApplication.timeSinceStartup;
@@ -130,6 +139,7 @@ namespace Hackathon.Effects
             nextEmission = .025f;
             active.Clear();
             if (mesh) mesh.Clear(false);
+            uploadedVertices = 0;
         }
 
         /// <summary>Emit one ribbon. Returns false if the pool is full.</summary>
@@ -138,6 +148,8 @@ namespace Hackathon.Effects
             if (!isActiveAndEnabled || !ribbonMaterial || active.Count >= maxActive)
                 return false;
             if (random == null || currentSeed != seed) Restart();
+
+            if (geometryDirty) PrepareGeometry();
 
             Vector3 localDirection = direction.sqrMagnitude > .0001f ? direction.normalized : Vector3.right;
             Vector3 up = transform.up;
@@ -170,6 +182,7 @@ namespace Hackathon.Effects
                 curlSpan = Mathf.Min(curlSpan,travel * .33f),
                 curlRadius = Between(curlRadius)
             };
+            streak.phaseSin = Mathf.Sin(streak.phase);
             if (random.NextDouble() < curlChance)
                 streak.turns = randomizeCurlTurns ? random.Next(1, 3) : curlTurns;
             streak.curlAt = Mathf.Min(streak.curlAt,travel-streak.curlSpan);
@@ -212,67 +225,109 @@ namespace Hackathon.Effects
                 meshRenderer.enabled = false;
         }
 
+        void PrepareGeometry()
+        {
+            // A smaller limit in the Inspector doesn't retire ribbons already in flight.
+            int capacity = Mathf.Max(maxActive, active.Count);
+            if (active.Capacity < capacity) active.Capacity = capacity;
+            int samples = segments + 1;
+            int vertexCount = capacity * samples * 2;
+            if (vertices == null || vertices.Length < vertexCount)
+            {
+                vertices = new Vector3[vertexCount];
+                tangents = new Vector3[vertexCount];
+                ribbon = new Vector2[vertexCount];
+                colors = new Color32[vertexCount];
+            }
+
+            // All streaks use the same normalized positions, width curve and gradient.
+            if (profile == null || profile.Length != samples) profile = new TrailSample[samples];
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / segments;
+                profile[i] = new TrailSample
+                {
+                    t = t,
+                    width = Mathf.Max(0f, widthAlongTrail.Evaluate(t)),
+                    color = colorAlongTrail.Evaluate(t)
+                };
+            }
+
+            // Each ribbon is a separate strip. Draw uploads only the visible prefix.
+            int indexCount = capacity * segments * 6;
+            if (indices == null || indices.Length < indexCount) indices = new int[indexCount];
+            int index = 0;
+            for (int strip = 0; strip < capacity; strip++)
+            {
+                int first = strip * samples * 2;
+                for (int i = 0; i < segments; i++)
+                {
+                    int v = first + i * 2;
+                    indices[index++] = v;
+                    indices[index++] = v + 2;
+                    indices[index++] = v + 1;
+                    indices[index++] = v + 1;
+                    indices[index++] = v + 2;
+                    indices[index++] = v + 3;
+                }
+            }
+            uploadedVertices = 0;
+            geometryDirty = false;
+        }
+
         void Draw()
         {
+            if (geometryDirty) PrepareGeometry();
             EnsureRenderer();
-            vertices.Clear();
-            tangents.Clear();
-            ribbon.Clear();
-            colors.Clear();
-            indices.Clear();
-
             Vector3 renderOrigin = transform.position;
             renderObject.transform.position = renderOrigin;
+            int count = 0;
             foreach (var streak in active)
             {
                 float head = streak.age * streak.speed;
-                float tail = Mathf.Max(0f,head-streak.tail);
+                float tail = Mathf.Max(0f, head - streak.tail);
                 float lifeAlpha = Mathf.Clamp01(opacityOverLife.Evaluate(head / streak.distance));
-                if (head-tail < .002f || lifeAlpha < .001f)
+                if (head - tail < .002f || lifeAlpha < .001f)
                     continue;
 
-                int first = vertices.Count;
-                for (int i=0;i<=segments;i++)
+                foreach (var sample in profile)
                 {
-                    float t = (float)i/segments;
-                    float distance = Mathf.Lerp(tail,head,t);
-                    Vector3 center = PathAt(streak,distance) - renderOrigin;
-                    float before = Mathf.Max(0f,distance-.035f);
-                    Vector3 tangent = (PathAt(streak,distance+.035f)-PathAt(streak,before)).normalized;
-                    if (tangent.sqrMagnitude < .01f) tangent=streak.forward;
-                    float halfWidth = Mathf.Max(0f,widthAlongTrail.Evaluate(t))*streak.width*.5f;
-                    Color color = colorAlongTrail.Evaluate(t);
+                    float distance = Mathf.Lerp(tail, head, sample.t);
+                    Vector3 center = PathAt(streak, distance) - renderOrigin;
+                    float before = Mathf.Max(0f, distance - .035f);
+                    Vector3 tangent = (PathAt(streak, distance + .035f) - PathAt(streak, before)).normalized;
+                    if (tangent.sqrMagnitude < .01f) tangent = streak.forward;
+                    float halfWidth = sample.width * streak.width * .5f;
+                    Color color = sample.color;
                     color.a *= lifeAlpha;
-                    vertices.Add(center);
-                    vertices.Add(center);
-                    tangents.Add(tangent);
-                    tangents.Add(tangent);
-                    ribbon.Add(new Vector2(-1,halfWidth));
-                    ribbon.Add(new Vector2(1,halfWidth));
-                    colors.Add(color);
-                    colors.Add(color);
-                    if (i==segments) continue;
-                    int current=first+i*2;
-                    indices.Add(current);
-                    indices.Add(current+2);
-                    indices.Add(current+1);
-                    indices.Add(current+1);
-                    indices.Add(current+2);
-                    indices.Add(current+3);
+
+                    vertices[count] = vertices[count + 1] = center;
+                    tangents[count] = tangents[count + 1] = tangent;
+                    ribbon[count] = new Vector2(-1, halfWidth);
+                    ribbon[count + 1] = new Vector2(1, halfWidth);
+                    colors[count] = colors[count + 1] = (Color32)color;
+                    count += 2;
                 }
             }
 
-            mesh.Clear(false);
-            if (vertices.Count == 0)
+            if (count == 0)
             {
                 meshRenderer.enabled = false;
                 return;
             }
-            mesh.SetVertices(vertices);
-            mesh.SetUVs(0,ribbon);
-            mesh.SetUVs(1,tangents);
-            mesh.SetColors(colors);
-            mesh.SetTriangles(indices,0,false);
+
+            bool topologyChanged = count != uploadedVertices;
+            if (topologyChanged) mesh.Clear();
+            mesh.SetVertices(vertices, 0, count);
+            mesh.SetUVs(0, ribbon, 0, count);
+            mesh.SetUVs(1, tangents, 0, count);
+            mesh.SetColors(colors, 0, count);
+            if (topologyChanged)
+            {
+                int strips = count / (profile.Length * 2);
+                mesh.SetTriangles(indices, 0, strips * segments * 6, 0, false);
+                uploadedVertices = count;
+            }
             mesh.RecalculateBounds();
             var bounds=mesh.bounds;
             float needed=width.y * 1.25f + .30f;
@@ -283,12 +338,13 @@ namespace Hackathon.Effects
             meshRenderer.enabled = true;
         }
 
-        static Vector3 PathAt(Streak s, float d)
+        static Vector3 PathAt(in Streak s, float d)
         {
-            float wave = (Mathf.Sin(d*s.waveNumber+s.phase)-Mathf.Sin(s.phase)) * s.amplitude;
+            float wave = (Mathf.Sin(d*s.waveNumber+s.phase)-s.phaseSin) * s.amplitude;
             Vector3 point = s.origin + s.forward*d + s.waveAxis*wave;
+            if (s.turns == 0) return point;
             float p = (d-s.curlAt)/s.curlSpan;
-            if (s.turns == 0 || p <= 0f || p >= 1f)
+            if (p <= 0f || p >= 1f)
                 return point;
             float angle = Tau*s.turns * p*p*(3f-2f*p);
             return point + s.forward*(Mathf.Sin(angle)*s.curlRadius) +
@@ -321,6 +377,7 @@ namespace Hackathon.Effects
             mesh=new Mesh {name="Wind Ribbon (generated)",hideFlags=HideFlags.HideAndDontSave};
             mesh.MarkDynamic();
             filter.sharedMesh=mesh;
+            uploadedVertices = 0;
         }
 
         void Release(UnityEngine.Object item)
@@ -336,6 +393,7 @@ namespace Hackathon.Effects
 
         void OnValidate()
         {
+            geometryDirty = true;
             emissionInterval=Ordered(emissionInterval,.04f,120f);
             speed=Ordered(speed,.05f,200f);
             travelDistance=Ordered(travelDistance,.5f,500f);
